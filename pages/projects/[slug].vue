@@ -53,9 +53,16 @@ onMounted(() => {
       <div v-if="doc?.tech?.length" class="flex flex-wrap gap-1.5 mt-4">
         <TechBadge v-for="t in doc.tech" :key="t">{{ t }}</TechBadge>
       </div>
-      <div class="flex gap-3 mt-4">
-        <UButton v-if="doc?.repo" :to="doc.repo" target="_blank" color="gray" variant="outline" icon="i-mdi-github">Repository</UButton>
-        <UButton v-if="doc?.demo" :to="doc.demo" target="_blank" color="primary" icon="i-heroicons-arrow-top-right-on-square">Live demo</UButton>
+      <div v-if="doc?.repo || doc?.demo || doc?.links?.length" class="flex flex-wrap gap-3 mt-4">
+        <a v-if="doc?.repo" :href="doc.repo" target="_blank" rel="noopener" class="term-btn">
+          <UIcon name="i-mdi-github" dynamic /> Repository
+        </a>
+        <a v-if="doc?.demo" :href="doc.demo" target="_blank" rel="noopener" class="term-btn">
+          <UIcon name="i-heroicons-arrow-top-right-on-square" dynamic /> Live demo
+        </a>
+        <a v-for="l in doc?.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="term-btn">
+          <UIcon :name="l.icon || 'i-heroicons-arrow-top-right-on-square'" dynamic /> {{ l.label }}
+        </a>
       </div>
     </div>
     <div class="flex md:flex-row flex-col gap-8 justify-between py-6">

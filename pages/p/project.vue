@@ -6,7 +6,7 @@ const { data } = await useAsyncData('projects-all', () =>
   queryContent('/projects')
     .where({ published: true })
     .sort({ order: 1 })
-    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'featured', 'order'])
+    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'links', 'featured', 'order'])
     .find()
 )
 

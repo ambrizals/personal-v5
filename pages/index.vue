@@ -16,7 +16,7 @@ const { data: projects } = await useAsyncData('home-projects', () =>
     .where({ published: true, featured: true })
     .sort({ order: 1 })
     .limit(3)
-    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo'])
+    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'links'])
     .find()
 )
 

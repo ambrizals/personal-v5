@@ -6,7 +6,7 @@ period: "2024 – 2025"
 tech: ["TypeScript", "Node.js", "Python", "AsyncIO", "PostgreSQL"]
 cover: biomedika-logistics/01.jpg
 featured: true
-order: 4
+order: 3
 date: '2024-07-01T00:00:00.000Z'
 updatedAt: '2025-05-31T00:00:00.000Z'
 published: true

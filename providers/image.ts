@@ -11,7 +11,8 @@ export const getImage: ProviderGetImage = (
   const { public: config } = useRuntimeConfig();
   if (!baseURL) {
     // also support runtime config
-    baseURL = config.assetUrl;
+    // Falls back to the self-hosted copy so images still load when NUXT_PUBLIC_ASSET_URL is not set (e.g. local dev without .env).
+    baseURL = config.assetUrl || "/ias";
   }
 
   const operations = operationsGenerator(modifiers);

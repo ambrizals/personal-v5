@@ -56,3 +56,13 @@
 @media (prefers-reduced-motion: reduce) {
   .term-caret { animation: none; }
 }
+
+/* Outline link button with a clearly visible hover state in both themes */
+.term-btn {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-gray-300 dark:border-gray-700 font-mono text-sm text-gray-700 dark:text-gray-200 transition;
+}
+
+.term-btn:hover,
+.term-btn:focus-visible {
+  @apply border-green-500 text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950 -translate-y-px;
+}

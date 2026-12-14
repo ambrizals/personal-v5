@@ -11,6 +11,7 @@ export interface ProjectCardItem {
   tech?: string[]
   repo?: string
   demo?: string
+  links?: { label: string; url: string; icon?: string }[]
 }
 
 const props = defineProps<{ project: ProjectCardItem }>()
@@ -40,12 +41,15 @@ const link = computed(() => `/projects/${slugFromPath(props.project._path)}`)
       <div v-if="project.tech?.length" class="flex flex-wrap gap-1.5 pt-1">
         <TechBadge v-for="t in project.tech" :key="t">{{ t }}</TechBadge>
       </div>
-      <div v-if="project.repo || project.demo" class="relative z-10 flex gap-4 pt-2 font-mono text-xs">
+      <div v-if="project.repo || project.demo || project.links?.length" class="relative z-10 flex flex-wrap gap-x-4 gap-y-1 pt-2 font-mono text-xs">
         <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
           <UIcon name="i-mdi-github" /> repo
         </a>
         <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
           <UIcon name="i-heroicons-arrow-top-right-on-square" /> live
+        </a>
+        <a v-for="l in project.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
+          <UIcon :name="l.icon || 'i-heroicons-arrow-top-right-on-square'" /> {{ l.label.toLowerCase() }}
         </a>
       </div>
     </div>

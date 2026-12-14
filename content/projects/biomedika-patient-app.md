@@ -6,7 +6,7 @@ period: "2023 – 2024"
 tech: ["TypeScript", "Node.js", "Kubernetes", "K3s", "Docker", "GCP", "CI/CD"]
 cover: biomedika-patient/03.jpg
 featured: true
-order: 3
+order: 4
 date: '2023-07-01T00:00:00.000Z'
 updatedAt: '2024-06-30T00:00:00.000Z'
 published: true
