@@ -120,47 +120,49 @@ function copyCurrentUrlToClipboard(): void {
     <div v-if="doc?.cover" class="w-full bg-gray-600 h-56 md:h-72 overflow-hidden">
       <NuxtImg itemprop="image" class="object-cover object-center w-full h-auto md:h-[388px]" :src="`/cover/${doc.cover}`" />
     </div>
-    <div class="py-4 px-8 border-b">
-      <p>{{ formatDate(doc?.date) }}</p>
-      <h1 class="text-4xl mb-2">{{ doc?.title }}</h1>
-      <p class="text-gray-600 dark:text-gray-300" itemprop="abstract">{{ doc?.description }}</p>
-    </div>
-    <div class="flex md:flex-row flex-col gap-2">
-      <div class="w-full md:w-9/12 md:order-1 order-2">
-        <div class="py-4 px-8 blog text-justify" itemprop="articleBody" id="content">
-          <ContentRenderer v-if="doc" :value="doc" />
+    <div class="container">
+      <div class="py-4 border-b">
+        <p>{{ formatDate(doc?.date) }}</p>
+        <h1 class="text-4xl mb-2">{{ doc?.title }}</h1>
+        <p class="text-gray-600 dark:text-gray-300" itemprop="abstract">{{ doc?.description }}</p>
+      </div>
+      <div class="flex md:flex-row flex-col gap-8">
+        <div class="w-full md:w-9/12 md:order-1 order-2">
+          <div class="py-4 blog" itemprop="articleBody" id="content">
+            <ContentRenderer v-if="doc" :value="doc" class="text-justify" />
+          </div>
+        </div>
+        <div class="flex-1 md:order-2 order-1 md:pr-2">
+          <div class="flex flex-col my-2 gap-1 py-4 px-0">
+            <div class="py-2 font-semibold">Share On</div>
+            <NuxtLink :href="`https://www.facebook.com/sharer/sharer.php?u=${runtimeConfig.appUrl + fullPath}`">
+              <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2"><UIcon name="i-mdi-facebook-box" dynamic class="text-lg"/> Facebook</div>
+            </NuxtLink>
+            <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 cursor-pointer" @click="copyCurrentUrlToClipboard()"><UIcon name="i-heroicons-link-16-solid" dynamic class="text-lg"/> Copy Link</div>
+          </div>
+
+          <div class="py-4 px-0 sticky top-16">
+            <ContentToc :toc="doc?.body?.toc" />
+          </div>
         </div>
       </div>
-      <div class="flex-1 md:order-2 order-1 pr-2">
-        <div class="flex flex-col my-2 gap-1 py-4 px-8 md:px-0">
-          <div class="py-2 font-semibold">Share On</div>
-          <NuxtLink :href="`https://www.facebook.com/sharer/sharer.php?u=${runtimeConfig.appUrl + fullPath}`">
-            <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2"><UIcon name="i-mdi-facebook-box" dynamic class="text-lg"/> Facebook</div>
-          </NuxtLink>
-          <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 cursor-pointer" @click="copyCurrentUrlToClipboard()"><UIcon name="i-heroicons-link-16-solid" dynamic class="text-lg"/> Copy Link</div>
-        </div>
+      <div v-if="doc" class="py-4 px-8">
+        <ClientOnly>
+          <Adsbygoogle
+            ad-slot="8622132142"
+            ad-format="auto"
+            data-full-width-responsive="true"
+            style="display: block;"
+            class="my-4"
+          />
+        </ClientOnly>
 
-        <div class="py-4 px-8 md:px-0 sticky top-0">
-          <ContentToc :toc="doc?.body?.toc" />
-        </div>
+        <LazyColorScheme>
+          <ClientOnly v-if="disqusRerender === false">
+            <DisqusComments ref="disqusRef" :url="`https://ambrizal.net/blog/read/${slug}`" />
+          </ClientOnly>
+        </LazyColorScheme>
       </div>
-    </div>
-    <div v-if="doc" class="py-4 px-8">
-      <ClientOnly>
-        <Adsbygoogle
-          ad-slot="8622132142"
-          ad-format="auto"
-          data-full-width-responsive="true"
-          style="display: block;"
-          class="my-4"
-        />
-      </ClientOnly>        
-
-      <LazyColorScheme>
-        <ClientOnly v-if="disqusRerender === false">
-          <DisqusComments ref="disqusRef" :url="`https://ambrizal.net/blog/read/${slug}`" />
-        </ClientOnly>        
-      </LazyColorScheme>        
     </div>
   </div>
 </template>

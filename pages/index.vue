@@ -61,8 +61,8 @@ function toggleResume() {
         </p>
       </div>
     </div>
-    <div class="h-4" />
-    <div class="px-4">
+    <div class="container">
+      <div class="h-4" />
       <div class="flex flex-col md:flex-row justify-between gap-4">
         <BlogCard
           v-for="blog in blogs"
@@ -76,35 +76,35 @@ function toggleResume() {
           Lihat Semua Postingan
         </UButton>
       </div>
-    </div>
-    <div class="h-4" />
-    <UDivider class="h-4" />
-    <div class="flex md:flex-row flex-col">
-      <div class="w-full md:w-9/12 px-4">
-        <CompTitle label="My Project" to="/p/project" />
+      <div class="h-4" />
+      <UDivider class="h-4" />
+      <div class="flex md:flex-row flex-col">
+        <div class="w-full md:w-9/12 px-4">
+          <CompTitle label="My Project" to="/p/project" />
 
-        <div class="h-2" />
+          <div class="h-2" />
 
-        <div class="bg-gray-50 dark:bg-gray-800 border-gray-400 border rounded-md p-8 flex justify-center flex-col items-center">
-          <UIcon name="i-heroicons-information-circle" class="text-[4rem]" />
-          <div class="text-xl text-center">Untuk sementara list project belum tersedia, silakan mampir ke github saya terlebih dahulu karena masih dipersiapkan listnya.</div>
+          <div class="bg-gray-50 dark:bg-gray-800 border-gray-400 border rounded-md p-8 flex justify-center flex-col items-center">
+            <UIcon name="i-heroicons-information-circle" class="text-[4rem]" />
+            <div class="text-xl text-center">Untuk sementara list project belum tersedia, silakan mampir ke github saya terlebih dahulu karena masih dipersiapkan listnya.</div>
+          </div>
+          <div class="h-4" />
         </div>
-        <div class="h-4" />
-      </div>
-      <div class="w-full md:w-3/12 px-4 md:pr-4 flex flex-col gap-2">
-        <CompTitle label="Quick Links" />
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
-          My Github Snippet
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-document-check-16-solid" :to="MY_RESUME_LINK" target="_blank">
-          My Curriculum Vitae
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
-          My Glints Account
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
-          Send Me An Email
-        </UButton>
+        <div class="w-full md:w-3/12 px-4 md:pr-4 flex flex-col gap-2">
+          <CompTitle label="Quick Links" />
+          <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
+            My Github Snippet
+          </UButton>
+          <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-document-check-16-solid" :to="MY_RESUME_LINK" target="_blank">
+            My Curriculum Vitae
+          </UButton>
+          <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
+            My Glints Account
+          </UButton>
+          <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
+            Send Me An Email
+          </UButton>
+        </div>
       </div>
     </div>
   </div>

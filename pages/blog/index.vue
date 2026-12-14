@@ -78,8 +78,8 @@ useHead({
 </script>
 
 <template>
-  <div class="flex md:flex-row flex-col gap-2">
-    <div class="w-full md:w-9/12 px-8 py-4">
+  <div class="container flex md:flex-row flex-col gap-4 py-4">
+    <div class="w-full md:w-9/12">
       <h1 class="hidden">Blog</h1>
       <div id="search">
         <UInput v-model="search" size="xl" placeholder="Silakan masukan keyword judul yang ingin dicari..." />
@@ -97,7 +97,7 @@ useHead({
         <UPagination v-model="page" :page-count="perPage" :total="filteredArticles.length" show-last show-first />
       </div>
     </div>
-    <div class="md:w-3/12 py-4 mx-8 md:mx-0 md:mr-8">
+    <div class="md:w-3/12 py-4">
       <ClientOnly>
         <Adsbygoogle
           ad-slot="6710381184"
@@ -107,7 +107,7 @@ useHead({
         />
       </ClientOnly>
       <div class="h-2" />
-      <div class="sticky top-1">
+      <div class="sticky top-20">
         <CompTitle label="Tautan" />
         <div class="flex flex-col gap-2 pt-2">
           <UButton block color="black" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">

@@ -51,7 +51,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="px-8 py-4">
+  <div class="container py-4">
     <div class="flex flex-col border-b py-4">
       <h1 class="text-3xl font-semibold">{{ doc?.title }}</h1>
       <p v-if="doc?.description && doc.description.length > 0">{{ doc.description }}</p>
@@ -70,7 +70,7 @@ onMounted(() => {
           />
         </ClientOnly>
         <div class="h-4" />
-        <div class="md:py-4 md:px-8 px-0 sticky top-0">
+        <div class="md:py-4 px-0 sticky top-16">
           <ContentToc :toc="doc?.body?.toc" />
         </div>        
       </div>
