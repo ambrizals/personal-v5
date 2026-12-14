@@ -52,9 +52,9 @@ onMounted(() => {
 
 <template>
   <div class="container py-4">
-    <div class="flex flex-col border-b py-4">
-      <h1 class="text-3xl font-semibold">{{ doc?.title }}</h1>
-      <p v-if="doc?.description && doc.description.length > 0">{{ doc.description }}</p>
+    <div class="flex flex-col border-b border-gray-200 dark:border-gray-800 py-4">
+      <h1 class="text-3xl md:text-4xl font-bold"><span class="font-mono text-green-600 dark:text-green-400">#</span> {{ doc?.title }}</h1>
+      <p v-if="doc?.description && doc.description.length > 0" class="text-gray-600 dark:text-gray-400 mt-1">{{ doc.description }}</p>
     </div>
     <div class="flex md:flex-row flex-col gap-4 justify-between py-4">
       <div class="md:order-1 order-2 w-full md:w-9/12 blog" id="content">

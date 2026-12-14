@@ -80,9 +80,10 @@ useHead({
 <template>
   <div class="container flex md:flex-row flex-col gap-4 py-4">
     <div class="w-full md:w-9/12">
-      <h1 class="hidden">Blog</h1>
+      <SectionHeading command="ls ./blog" />
+      <h1 class="sr-only">Blog</h1>
       <div id="search">
-        <UInput v-model="search" size="xl" placeholder="Silakan masukan keyword judul yang ingin dicari..." />
+        <UInput v-model="search" size="xl" icon="i-heroicons-magnifying-glass" placeholder="grep -i &quot;keyword judul&quot;..." />
       </div>
 
       <div v-if="filteredArticles.length === 0" class="bg-gray-200 border-gray-400 dark:bg-gray-800 dark:border-gray-600 border p-4 rounded-md my-4">
@@ -108,15 +109,15 @@ useHead({
       </ClientOnly>
       <div class="h-2" />
       <div class="sticky top-20">
-        <CompTitle label="Tautan" />
+        <SectionHeading command="cat ./links" />
         <div class="flex flex-col gap-2 pt-2">
-          <UButton block color="black" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
+          <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
             My Github Snippet
           </UButton>
-          <UButton block color="black" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
+          <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
             My Glints Account
           </UButton>
-          <UButton block color="black" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
+          <UButton block color="gray" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
             Send Me An Email
           </UButton>
         </div>

@@ -20,7 +20,7 @@ const description = computed(() => (props.description || '').slice(0, 200))
 </script>
 
 <template>
-  <div class="w-full h-full flex flex-col bg-white">
+  <div class="w-full h-full flex flex-col bg-gray-900 text-gray-100">
     <div class="pt-[96px] pb-[70px] px-[6.75rem] h-full flex flex-col justify-between">
       <div>
         <div v-if="subPage">
@@ -28,11 +28,11 @@ const description = computed(() => (props.description || '').slice(0, 200))
         </div>
         <div class="flex flex-row justify-between gap-28">
           <div class="max-w-[700px]">
-            <h1 class="mb-[30px] max-w-[700px] text-[36px] text-gray-900 font-normal flex flex-row">
+            <h1 class="mb-[30px] max-w-[700px] text-[44px] text-white font-bold flex flex-row">
               <span>{{ title }}</span>
             </h1>
-            <div v-if="description.length > 0" class="h-1 bg-gray-700 w-full"></div>
-            <p class="text-gray-500 max-w-[700px] text-[24px]">
+            <div v-if="description.length > 0" class="h-1 bg-green-500 w-full"></div>
+            <p class="text-gray-400 max-w-[700px] text-[24px]">
               {{ description }}
             </p>
           </div>
@@ -42,7 +42,7 @@ const description = computed(() => (props.description || '').slice(0, 200))
         </div>        
       </div>
       <div class="flex flex-row items-center justify-between">
-        <div class="text-xl font-semibold">By Ambrizal Suryadinata</div>
+        <div class="text-xl font-semibold text-green-400">~/ambrizal</div>
         <div v-if="siteLogo">
           <img :src="siteLogo" class="w-[36px]" />
         </div>

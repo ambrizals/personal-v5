@@ -24,6 +24,8 @@ if (!data.value) {
 }
 
 const doc = computed(() => data.value)
+// `default_cover.*` was never shipped with the CDN assets, so it would render a broken banner.
+const hasCover = computed(() => !!doc.value?.cover && !/^default_cover\./.test(doc.value.cover))
 const slug = computed(() => slugFromPath(doc.value?._path ?? ''))
 
 useServerSeoMeta({
@@ -117,28 +119,29 @@ function copyCurrentUrlToClipboard(): void {
 
 <template>
   <div itemscope itemtype="https://schema.org/Article">
-    <div v-if="doc?.cover" class="w-full bg-gray-600 h-56 md:h-72 overflow-hidden">
+    <div v-if="hasCover" class="w-full bg-gray-600 h-56 md:h-72 overflow-hidden">
       <NuxtImg itemprop="image" class="object-cover object-center w-full h-auto md:h-[388px]" :src="`/cover/${doc.cover}`" />
     </div>
     <div class="container">
-      <div class="py-4 border-b">
-        <p>{{ formatDate(doc?.date) }}</p>
-        <h1 class="text-4xl mb-2">{{ doc?.title }}</h1>
+      <div class="py-6 border-b border-gray-200 dark:border-gray-800">
+        <NuxtLink to="/blog" class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">← cd ../blog</NuxtLink>
+        <p class="font-mono text-sm text-gray-500 dark:text-gray-400 mt-3">{{ formatDate(doc?.date) }}</p>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">{{ doc?.title }}</h1>
         <p class="text-gray-600 dark:text-gray-300" itemprop="abstract">{{ doc?.description }}</p>
       </div>
       <div class="flex md:flex-row flex-col gap-8">
         <div class="w-full md:w-9/12 md:order-1 order-2">
           <div class="py-4 blog" itemprop="articleBody" id="content">
-            <ContentRenderer v-if="doc" :value="doc" class="text-justify" />
+            <ContentRenderer v-if="doc" :value="doc" />
           </div>
         </div>
         <div class="flex-1 md:order-2 order-1 md:pr-2">
           <div class="flex flex-col my-2 gap-1 py-4 px-0">
-            <div class="py-2 font-semibold">Share On</div>
+            <div class="py-2 font-mono text-sm font-semibold"><span class="text-green-600 dark:text-green-400">$</span> share</div>
             <NuxtLink :href="`https://www.facebook.com/sharer/sharer.php?u=${runtimeConfig.appUrl + fullPath}`">
-              <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2"><UIcon name="i-mdi-facebook-box" dynamic class="text-lg"/> Facebook</div>
+              <div class="bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded px-4 py-2 text-sm hover:border-green-500"><UIcon name="i-mdi-facebook-box" dynamic class="text-lg"/> Facebook</div>
             </NuxtLink>
-            <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 cursor-pointer" @click="copyCurrentUrlToClipboard()"><UIcon name="i-heroicons-link-16-solid" dynamic class="text-lg"/> Copy Link</div>
+            <div class="bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded px-4 py-2 text-sm hover:border-green-500 cursor-pointer" @click="copyCurrentUrlToClipboard()"><UIcon name="i-heroicons-link-16-solid" dynamic class="text-lg"/> Copy Link</div>
           </div>
 
           <div class="py-4 px-0 sticky top-16">

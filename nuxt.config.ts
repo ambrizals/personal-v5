@@ -50,7 +50,7 @@ export default defineNuxtConfig({
     port: 3000,
   },
 
-  css: ["~/assets/css/blog.css", "~/assets/css/reset-disqus.css"],
+  css: ["~/assets/css/terminal.css", "~/assets/css/blog.css", "~/assets/css/reset-disqus.css"],
 
   content: {
     highlight: {
@@ -107,6 +107,7 @@ export default defineNuxtConfig({
         "/p/about",
         ...publishedContent("./content/articles").map(({ slug }) => `/blog/${slug}`),
         ...publishedContent("./content/pages").map(({ slug }) => `/p/${slug}`),
+        ...publishedContent("./content/projects").map(({ slug }) => `/projects/${slug}`),
       ],
     },
   },
@@ -148,6 +149,12 @@ export default defineNuxtConfig({
         loc: `/blog/${slug}`,
         changefreq: "monthly",
         priority: 1,
+        lastmod: updatedAt,
+      })),
+      ...publishedContent("./content/projects").map(({ slug, updatedAt }) => ({
+        loc: `/projects/${slug}`,
+        changefreq: "monthly",
+        priority: 0.8,
         lastmod: updatedAt,
       })),
     ],

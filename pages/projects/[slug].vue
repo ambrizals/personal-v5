@@ -1,0 +1,70 @@
+<script setup lang="ts">
+import 'medium-zoom/dist/style.css'
+import mediumZoom from 'medium-zoom'
+
+const { params, fullPath } = useRoute()
+const { public: runtimeConfig } = useRuntimeConfig()
+
+const { data } = await useAsyncData(`project-${params.slug}`, () =>
+  queryContent('/projects')
+    .where({ _path: `/projects/${params.slug}`, published: true })
+    .findOne()
+)
+
+if (!data.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Project not found' })
+}
+
+const doc = computed(() => data.value)
+
+useSeoMeta({
+  title: doc.value?.title,
+  description: doc.value?.description,
+  ogTitle: doc.value?.title,
+  ogDescription: doc.value?.description,
+  ogUrl: runtimeConfig.appUrl + fullPath,
+})
+
+defineOgImageComponent('OgDefault', {
+  title: doc.value?.title,
+  description: doc.value?.description,
+  subPage: 'Project',
+  siteLogo: '/ias/assets/Logo_Apps_White.png',
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: runtimeConfig.appUrl + fullPath }],
+})
+
+onMounted(() => {
+  mediumZoom('[data-zoomable]')
+})
+</script>
+
+<template>
+  <div class="container py-8">
+    <NuxtLink to="/p/project" class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">← cd ../projects</NuxtLink>
+    <div class="py-6 border-b border-gray-200 dark:border-gray-800">
+      <h1 class="text-3xl md:text-4xl font-bold">{{ doc?.title }}</h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">{{ doc?.description }}</p>
+      <div v-if="doc?.tech?.length" class="flex flex-wrap gap-1.5 mt-4">
+        <TechBadge v-for="t in doc.tech" :key="t">{{ t }}</TechBadge>
+      </div>
+      <div class="flex gap-3 mt-4">
+        <UButton v-if="doc?.repo" :to="doc.repo" target="_blank" color="gray" variant="outline" icon="i-mdi-github">Repository</UButton>
+        <UButton v-if="doc?.demo" :to="doc.demo" target="_blank" color="primary" icon="i-heroicons-arrow-top-right-on-square">Live demo</UButton>
+      </div>
+    </div>
+    <div class="flex md:flex-row flex-col gap-8 justify-between py-6">
+      <div class="md:order-1 order-2 w-full md:w-9/12 blog" id="content">
+        <NuxtImg v-if="doc?.cover" provider="localEnhance" :src="`projects/${doc.cover}`" :alt="doc.title" class="w-full rounded-lg mb-4" />
+        <ContentRenderer v-if="doc" :value="doc" />
+      </div>
+      <div class="md:order-2 order-1 w-full md:w-3/12">
+        <div class="md:sticky md:top-20">
+          <ContentToc :toc="doc?.body?.toc" />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

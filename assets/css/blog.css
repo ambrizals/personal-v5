@@ -5,7 +5,7 @@
 }
 
 .blog p {
-  @apply leading-6 mb-4;
+  @apply leading-7 mb-4;
 }
 
 .blog h1 {
@@ -60,7 +60,7 @@
 }
 
 .blog a {
-  @apply text-green-600 dark:text-green-400 underline;
+  @apply text-green-600 dark:text-green-400 underline underline-offset-2;
 }
 
 .blog img {
@@ -68,7 +68,7 @@
 }
 
 .blog blockquote {
-  @apply bg-gray-100 border border-gray-400 dark:border-gray-600 rounded-md px-4 py-2 dark:bg-gray-800 my-4;
+  @apply bg-gray-50 border-l-4 border-green-500 dark:bg-gray-900 px-4 py-2 my-4;
 }
 
 .blog hr {
@@ -101,12 +101,37 @@
 
 /* Inline code */
 .blog :not(pre) > code {
-  @apply bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5 text-sm;
+  @apply bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5 text-sm font-mono;
 }
 
 /* Fenced code blocks (Shiki output from @nuxt/content) */
 .blog pre {
-  @apply my-4 rounded-md overflow-x-auto text-sm leading-6;
+  @apply my-4 rounded-md overflow-x-auto text-sm leading-6 font-mono;
+}
+
+/* Terminal-style wrapper rendered by components/content/ProsePre.vue */
+.code-block {
+  @apply my-4 rounded-lg border border-gray-300 dark:border-gray-800 overflow-hidden;
+}
+
+.code-bar {
+  @apply flex items-center gap-3 px-3 py-1.5 border-b border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900;
+}
+
+.code-bar .term-dots i {
+  @apply w-2.5 h-2.5;
+}
+
+.code-label {
+  @apply flex-1 truncate font-mono text-xs text-gray-500 dark:text-gray-400;
+}
+
+.code-copy {
+  @apply font-mono text-xs text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400;
+}
+
+.blog .code-block pre {
+  @apply m-0 rounded-none;
 }
 
 .blog pre.shiki {

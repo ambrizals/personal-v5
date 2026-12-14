@@ -36,33 +36,24 @@ const link = computed(() =>
 
 <template>
   <UCard
-    class="flex-1"
+    class="flex-1 transition hover:border-green-500 dark:hover:border-green-500 border border-transparent"
+    :ui="{ ring: 'ring-1 ring-gray-200 dark:ring-gray-800', background: 'bg-white dark:bg-gray-900' }"
     itemscope
-    itemtype="https://schema.org/Blog"    
+    itemtype="https://schema.org/Blog"
   >
-    <div class="flex flex-col md:flex-row gap-4">
-      <div class="flex items-center md:items-start gap-4">
-        <div class="bg-gray-700 w-16 h-16 md:w-32 md:h-32">
-          <NuxtImg itemprop="image" class="object-cover h-16 md:h-32" provider="localEnhance" :src="`thumbnails/${thumbnail}`" @error="thumbnailFailed = true" />
-        </div>
-        <div class="block md:hidden w-9/12 md:w-fit">
-          <div class="text-xs">{{ formatDate(blog.date) }}</div>
-          <NuxtLink :to="link">
-            <h2 class="text-xl font-bold">{{ blog.title }}</h2>
-          </NuxtLink>
-        </div>
+    <div class="flex gap-4">
+      <div class="shrink-0 bg-gray-700 w-16 h-16 md:w-28 md:h-28 rounded overflow-hidden">
+        <NuxtImg itemprop="image" class="object-cover w-full h-full" provider="localEnhance" :src="`thumbnails/${thumbnail}`" :alt="blog.title" @error="thumbnailFailed = true" />
       </div>
-    <div class="flex flex-col flex-1">
-      <div class="text-sm hidden md:block" itemprop="datePublished">{{ formatDate(blog.date) }}</div>
-      <NuxtLink :to="link">
-        <h2 class="text-2xl hidden md:block font-bold" itemprop="name">
-          {{ blog.title }}
-        </h2>
-      </NuxtLink>
-      <p class="text-justify">
-        {{ blog.description }}
-      </p>
-    </div>
+      <div class="flex flex-col flex-1 min-w-0">
+        <div class="font-mono text-xs text-gray-500 dark:text-gray-400" itemprop="datePublished">{{ formatDate(blog.date) }}</div>
+        <NuxtLink :to="link" class="hover:text-green-600 dark:hover:text-green-400">
+          <h2 class="text-lg md:text-xl font-bold leading-snug" itemprop="name">{{ blog.title }}</h2>
+        </NuxtLink>
+        <p class="hidden md:block text-sm text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">
+          {{ blog.description }}
+        </p>
+      </div>
     </div>
   </UCard>
 </template>
