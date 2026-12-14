@@ -66,3 +66,30 @@
 .term-btn:focus-visible {
   @apply border-green-500 text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950 -translate-y-px;
 }
+
+.term-btn-primary {
+  @apply bg-green-600 border-green-600 text-white dark:bg-green-500 dark:border-green-500 dark:text-gray-950;
+}
+
+.term-btn-primary:hover,
+.term-btn-primary:focus-visible {
+  @apply bg-transparent border-green-500 text-green-700 dark:text-green-400 dark:bg-green-950;
+}
+
+/* Disqus iframe is transparent only when its color-scheme matches the host element. */
+.term-comments {
+  color-scheme: light;
+}
+
+.dark .term-comments {
+  color-scheme: dark;
+}
+
+/* Disqus paints its own opaque dark canvas (#121212), so match it. */
+.term-comments .term-body {
+  @apply bg-white;
+}
+
+.dark .term-comments .term-body {
+  background-color: #121212;
+}

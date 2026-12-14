@@ -160,11 +160,13 @@ function copyCurrentUrlToClipboard(): void {
           />
         </ClientOnly>
 
-        <LazyColorScheme>
-          <ClientOnly v-if="disqusRerender === false">
-            <DisqusComments ref="disqusRef" :url="`https://ambrizal.net/blog/read/${slug}`" />
-          </ClientOnly>
-        </LazyColorScheme>
+        <TerminalWindow title="bash — comments" class="term-comments mt-8">
+          <LazyColorScheme>
+            <ClientOnly v-if="disqusRerender === false">
+              <DisqusComments ref="disqusRef" :url="`https://ambrizal.net/blog/read/${slug}`" />
+            </ClientOnly>
+          </LazyColorScheme>
+        </TerminalWindow>
       </div>
     </div>
   </div>

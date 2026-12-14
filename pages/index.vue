@@ -74,9 +74,9 @@ useHead({
           </div>
         </TerminalWindow>
         <div class="flex flex-wrap gap-3 mt-6">
-          <UButton to="/p/project" color="primary" icon="i-heroicons-folder-open" trailing-icon="i-heroicons-arrow-right">Lihat Project</UButton>
-          <UButton to="/blog" color="gray" variant="outline" icon="i-heroicons-document-text">Baca Blog</UButton>
-          <UButton :to="MY_RESUME_LINK" target="_blank" color="gray" variant="ghost" icon="i-heroicons-document-check-16-solid">CV</UButton>
+          <NuxtLink to="/p/project" class="term-btn term-btn-primary"><UIcon name="i-heroicons-folder-open" />Lihat Project<UIcon name="i-heroicons-arrow-right" /></NuxtLink>
+          <NuxtLink to="/blog" class="term-btn"><UIcon name="i-heroicons-document-text" />Baca Blog</NuxtLink>
+          <a :href="MY_RESUME_LINK" target="_blank" rel="noopener" class="term-btn"><UIcon name="i-heroicons-document-check-16-solid" />CV</a>
         </div>
         <div class="flex flex-wrap gap-1.5 mt-6">
           <TechBadge v-for="t in STACK" :key="t">{{ t }}</TechBadge>
@@ -101,10 +101,10 @@ useHead({
     <section class="container py-10 border-t border-gray-200 dark:border-gray-800">
       <SectionHeading command="cat ./links" />
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">GitHub Snippet</UButton>
-        <UButton block color="gray" variant="outline" icon="i-heroicons-document-check-16-solid" :to="MY_RESUME_LINK" target="_blank">Curriculum Vitae</UButton>
-        <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">Glints</UButton>
-        <UButton block color="gray" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">Email</UButton>
+        <a href="https://gist.github.com/ambrizals" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-link-solid" />GitHub Snippet</a>
+        <a :href="MY_RESUME_LINK" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-document-check-16-solid" />Curriculum Vitae</a>
+        <a href="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-link-solid" />Glints</a>
+        <a href="mailto:pc@ambrizal.net" class="term-btn w-full justify-center"><UIcon name="i-heroicons-envelope" />Email</a>
       </div>
     </section>
   </div>

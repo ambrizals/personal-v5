@@ -45,4 +45,4 @@ export const HEADER_WEB_MENUS = [
 ];
 
 export const MY_RESUME_LINK =
-  "https://drive.google.com/file/d/1Hb9wQwO_XIICe4PRN7hP_cHayaDrHq-U/view";
+  "https://drive.google.com/file/d/1yB3qgUDJev2IzxWUUlhkEySIUlRzqWVX/view?usp=drive_link";
