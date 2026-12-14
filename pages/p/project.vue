@@ -6,16 +6,19 @@ const { data } = await useAsyncData('projects-all', () =>
   queryContent('/projects')
     .where({ published: true })
     .sort({ order: 1 })
-    .only(['_path', 'title', 'description', 'cover', 'tech', 'repo', 'demo', 'featured', 'order'])
+    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'featured', 'order'])
     .find()
 )
 
 const projects = computed(() => data.value ?? [])
 const activeTech = ref<string | null>(null)
 
-const allTech = computed(() =>
-  [...new Set(projects.value.flatMap((p) => p.tech ?? []))].sort((a, b) => a.localeCompare(b))
-)
+// Only offer filters for technologies shared by more than one project, to keep the chip row short.
+const allTech = computed(() => {
+  const counts = new Map<string, number>()
+  for (const t of projects.value.flatMap((p) => p.tech ?? [])) counts.set(t, (counts.get(t) ?? 0) + 1)
+  return [...counts].filter(([, n]) => n > 1).map(([t]) => t).sort((a, b) => a.localeCompare(b))
+})
 
 const filtered = computed(() =>
   activeTech.value

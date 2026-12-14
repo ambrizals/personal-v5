@@ -16,11 +16,11 @@ const { data: projects } = await useAsyncData('home-projects', () =>
     .where({ published: true, featured: true })
     .sort({ order: 1 })
     .limit(3)
-    .only(['_path', 'title', 'description', 'cover', 'tech', 'repo', 'demo'])
+    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo'])
     .find()
 )
 
-const STACK = ['TypeScript', 'Vue / Nuxt', 'Node.js', 'Flutter', 'PostgreSQL', 'Docker']
+const STACK = ['TypeScript', 'Node.js / Bun', 'Vue / Nuxt', 'React / React Native', 'Laravel', 'PostgreSQL', 'Kafka', 'Docker', 'Kubernetes', 'GCP']
 
 useSeoMeta({
   title: 'Beranda',
@@ -65,10 +65,10 @@ useHead({
           <div class="font-mono text-sm md:text-base leading-7">
             <div><span class="text-green-600 dark:text-green-400">$</span> whoami</div>
             <h1 class="text-2xl md:text-4xl font-bold font-sans my-1">Ambrizal Suryadinata</h1>
-            <div class="text-gray-500 dark:text-gray-400">Software Engineer</div>
+            <div class="text-gray-500 dark:text-gray-400">Software Engineer | Full Stack &amp; DevOps</div>
             <div class="mt-3"><span class="text-green-600 dark:text-green-400">$</span> cat about.txt</div>
             <p class="text-gray-700 dark:text-gray-300">
-              Menulis tentang teknologi dan pengalaman menarik, serta membangun aplikasi web dan mobile.
+              5+ years building end-to-end solutions across Web3, MedTech and Education: full-stack apps, domain-driven backends, and CI/CD and Kubernetes infrastructure. Based in Tabanan, Bali.
             </p>
             <div class="mt-3"><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></div>
           </div>

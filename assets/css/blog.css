@@ -186,3 +186,14 @@ html.dark .blog .shiki span {
   max-height: 1000px;
   overflow: hidden;
 }
+
+/* Screenshot grid (MDC: ::div{.gallery} ... ::) used in project case studies */
+.blog .gallery p {
+  @apply grid gap-3 mb-4;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.blog .gallery img {
+  @apply m-0 w-full object-cover object-top rounded border border-gray-200 dark:border-gray-800 cursor-zoom-in;
+  aspect-ratio: 16 / 10;
+}

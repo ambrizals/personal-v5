@@ -46,6 +46,9 @@ onMounted(() => {
     <NuxtLink to="/p/project" class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">← cd ../projects</NuxtLink>
     <div class="py-6 border-b border-gray-200 dark:border-gray-800">
       <h1 class="text-3xl md:text-4xl font-bold">{{ doc?.title }}</h1>
+      <div v-if="doc?.period || doc?.role" class="font-mono text-sm text-green-600 dark:text-green-400 mt-2">
+        {{ doc?.period }}<span v-if="doc?.period && doc?.role"> · </span>{{ doc?.role }}
+      </div>
       <p class="text-gray-600 dark:text-gray-400 mt-2">{{ doc?.description }}</p>
       <div v-if="doc?.tech?.length" class="flex flex-wrap gap-1.5 mt-4">
         <TechBadge v-for="t in doc.tech" :key="t">{{ t }}</TechBadge>
@@ -57,7 +60,6 @@ onMounted(() => {
     </div>
     <div class="flex md:flex-row flex-col gap-8 justify-between py-6">
       <div class="md:order-1 order-2 w-full md:w-9/12 blog" id="content">
-        <NuxtImg v-if="doc?.cover" provider="localEnhance" :src="`projects/${doc.cover}`" :alt="doc.title" class="w-full rounded-lg mb-4" />
         <ContentRenderer v-if="doc" :value="doc" />
       </div>
       <div class="md:order-2 order-1 w-full md:w-3/12">
