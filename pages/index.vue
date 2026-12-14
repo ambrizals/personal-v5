@@ -1,31 +1,49 @@
 <script setup lang="ts">
 import { MY_RESUME_LINK } from '~/constant/header'
-const { $client } = useNuxtApp()
-
 const { public: runtimeConfig } = useRuntimeConfig()
-const { data: blogs } = await $client.blog.article.useQuery({ page: 1, perPage: 2 })
-const isResumeOpen = ref(false)
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
+
+const { data: blogs } = await useAsyncData('home-blogs', () =>
+  queryContent('/articles')
+    .where({ published: true })
+    .sort({ date: -1 })
+    .limit(3)
+    .only(['_path', 'title', 'description', 'date', 'thumbnail'])
+    .find()
+)
+
+const { data: projects } = await useAsyncData(`home-projects-${locale.value}`, () =>
+  queryContent('/projects')
+    .where({ _locale: locale.value, published: true, featured: true })
+    .sort({ order: 1 })
+    .limit(3)
+    .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'links'])
+    .find()
+)
+
+const STACK = ['TypeScript', 'Node.js / Bun', 'Vue / Nuxt', 'React / React Native', 'Laravel', 'PostgreSQL', 'Kafka', 'Docker', 'Kubernetes', 'GCP']
+
+const homeUrl = runtimeConfig.appUrl + (locale.value === 'id' ? '' : '/en')
 
 useSeoMeta({
-  title: 'Beranda',
-  description:
-  "Situs ini adalah situs pribadi milik Ambrizal Suryadinata yang memuat konten mengenai teknologi ataupun pengalaman menarik.",
-  ogDescription:
-  "Situs ini adalah situs pribadi milik Ambrizal Suryadinata yang memuat konten mengenai teknologi ataupun pengalaman menarik.",
-  ogUrl: runtimeConfig.appUrl,
+  title: t('home.seoTitle'),
+  description: t('home.seoDescription'),
+  ogDescription: t('home.seoDescription'),
+  ogUrl: homeUrl,
 })
 
 useSchemaOrg([
   defineWebPage({
-    name: 'Beranda',
-    abstract: 'Halaman beranda personal web ambrizal'
+    name: t('home.seoTitle'),
+    abstract: t('home.ogDescription')
   })
 ])
 
 defineOgImageComponent('OgDefault', {
   title: 'Hello',
-  description: 'Selamat datang di personal web ambrizal',
-  siteLogo: 'https://cbs.ambrizal.net/assets/Logo_Apps_White.png',
+  description: t('home.ogDescription'),
+  siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
 
@@ -33,76 +51,64 @@ useHead({
   link: [
     {
       rel: "canonical",
-      href: runtimeConfig.appUrl,
+      href: homeUrl,
     },
   ],
 })
 
-function toggleResume() {
-  isResumeOpen.value = !isResumeOpen.value
-}
 </script>
 
 <template>
   <div>
-    <div class="h-52 md:h-72 w-full bg-gray-900 relative overflow-hidden">
-      <img src="~/assets/image/home.jpg" class="object-cover object-center w-full h-full" />
-      <div class="absolute bottom-0 px-4 py-8 w-full text-white text-center">
-        <h1 class="text-4xl">Ambrizal Suryadinata</h1>
-        <p>
-          Software Engineer
-        </p>
-      </div>
-    </div>
-    <div class="h-4" />
-    <div class="px-4">
-      <!-- <div v-if="pending">
-        Loading...
-      </div> -->
-      <div class="flex flex-col md:flex-row justify-between gap-4">
-        <BlogCard
-          v-for="blog in blogs?.article"
-          :key="blog.id"
-          :blog="blog"
-        >
-        </BlogCard>
-      </div>
-      <div class="flex justify-center pt-4">
-        <UButton to="/blog" variant="outline" color="gray" trailing icon="i-heroicons-arrow-right">
-          Lihat Semua Postingan
-        </UButton>
-      </div>
-    </div>
-    <div class="h-4" />
-    <UDivider class="h-4" />
-    <div class="flex md:flex-row flex-col">
-      <div class="w-full md:w-9/12 px-4">
-        <CompTitle label="My Project" to="/p/project" />
-
-        <div class="h-2" />
-
-        <div class="bg-gray-50 dark:bg-gray-800 border-gray-400 border rounded-md p-8 flex justify-center flex-col items-center">
-          <UIcon name="i-heroicons-information-circle" class="text-[4rem]" />
-          <div class="text-xl text-center">Untuk sementara list project belum tersedia, silakan mampir ke github saya terlebih dahulu karena masih dipersiapkan listnya.</div>
+    <section class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800">
+      <div class="term-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div class="container relative py-12 md:py-20">
+        <TerminalWindow title="ambrizal@personal-v5: ~" class="max-w-3xl">
+          <div class="font-mono text-sm md:text-base leading-7">
+            <div><span class="text-green-600 dark:text-green-400">$</span> whoami</div>
+            <h1 class="text-2xl md:text-4xl font-bold font-sans my-1">Ambrizal Suryadinata</h1>
+            <div class="text-gray-500 dark:text-gray-400">{{ t('home.role') }}</div>
+            <div class="mt-3"><span class="text-green-600 dark:text-green-400">$</span> cat about.txt</div>
+            <p class="text-gray-700 dark:text-gray-300">
+              {{ t('home.bio') }}
+            </p>
+            <div class="mt-3"><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></div>
+          </div>
+        </TerminalWindow>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <NuxtLink :to="localePath('/p/project')" class="term-btn term-btn-primary"><UIcon name="i-heroicons-folder-open" />{{ t('home.ctaProjects') }}<UIcon name="i-heroicons-arrow-right" /></NuxtLink>
+          <NuxtLink :to="localePath('/blog')" class="term-btn"><UIcon name="i-heroicons-document-text" />{{ t('home.ctaBlog') }}</NuxtLink>
+          <a :href="MY_RESUME_LINK" target="_blank" rel="noopener" class="term-btn"><UIcon name="i-heroicons-document-check-16-solid" />{{ t('home.ctaCv') }}</a>
         </div>
-        <div class="h-4" />
+        <div class="flex flex-wrap gap-1.5 mt-6">
+          <TechBadge v-for="t in STACK" :key="t">{{ t }}</TechBadge>
+        </div>
       </div>
-      <div class="w-full md:w-3/12 px-4 md:pr-4 flex flex-col gap-2">
-        <CompTitle label="Quick Links" />
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
-          My Github Snippet
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-document-check-16-solid" :to="MY_RESUME_LINK" target="_blank">
-          My Curriculum Vitae
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
-          My Glints Account
-        </UButton>
-        <UButton block color="black" variant="outline" :trailing="false" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
-          Send Me An Email
-        </UButton>
-      </div>
-    </div>
-  </div>
+    </section>
 
+    <section v-if="projects?.length" class="container py-10">
+      <SectionHeading :command="t('home.featured')" :to="localePath('/p/project')" :link-label="t('home.allProjects')" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard v-for="p in projects" :key="p._path" :project="p" />
+      </div>
+    </section>
+
+    <section class="container py-10 border-t border-gray-200 dark:border-gray-800">
+      <SectionHeading :command="t('home.latest')" :to="localePath('/blog')" :link-label="t('home.allPosts')" />
+      <BlogLangNotice class="mb-4" />
+      <div class="flex flex-col gap-4">
+        <BlogCard v-for="blog in blogs" :key="blog._path" :blog="blog" />
+      </div>
+    </section>
+
+    <section class="container py-10 border-t border-gray-200 dark:border-gray-800">
+      <SectionHeading :command="t('home.links')" />
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="https://gist.github.com/ambrizals" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-link-solid" />{{ t('home.linkSnippet') }}</a>
+        <a :href="MY_RESUME_LINK" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-document-check-16-solid" />{{ t('home.linkCv') }}</a>
+        <a href="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5" target="_blank" rel="noopener" class="term-btn w-full justify-center"><UIcon name="i-heroicons-link-solid" />{{ t('home.linkGlints') }}</a>
+        <a href="mailto:pc@ambrizal.net" class="term-btn w-full justify-center"><UIcon name="i-heroicons-envelope" />{{ t('home.linkEmail') }}</a>
+      </div>
+    </section>
+  </div>
 </template>

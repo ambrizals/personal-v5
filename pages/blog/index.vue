@@ -1,83 +1,114 @@
 <script setup lang="ts">
-import type { ItemList } from 'schema-dts'
-const { $client } = useNuxtApp()
 const { query, fullPath } = useRoute()
 const { public: runtimeConfig } = useRuntimeConfig()
 const { replace } = useRouter()
+const { t, locale } = useI18n()
 
-const page = useState('page', () => Number(query.page?.toString() ?? '1'))
-const search = useState('search', () => '')
+const { data: articles } = await useAsyncData('blog-articles', () =>
+  queryContent('/articles')
+    .where({ published: true })
+    .sort({ date: -1 })
+    .only(['_path', 'title', 'description', 'date', 'thumbnail'])
+    .find()
+)
+
+const perPage = 10
+const search = ref('')
 const searchDebounce = ref<NodeJS.Timeout>()
+const page = ref(Number(query.page?.toString() ?? '1'))
 
-const { data, status } = await $client.blog.article.useQuery({ page: Number(query.page?.toString() ?? '1'), perPage: 10 })
+const filteredArticles = computed(() => {
+  const terms = search.value.trim().toLowerCase()
+  if (!terms) return articles.value ?? []
+  return (articles.value ?? []).filter((article) =>
+    [article.title, article.description].some((field) =>
+      field?.toLowerCase().includes(terms)
+    )
+  )
+})
 
-const { data: comments, status: commentStatus } = await $client.blog.comments.useQuery()
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil(filteredArticles.value.length / perPage))
+)
+
+const paginatedArticles = computed(() => {
+  const start = (page.value - 1) * perPage
+  return filteredArticles.value.slice(start, start + perPage)
+})
 
 watch(page, (value) => {
-  replace({ query: {
-    page: value
-  } })
-  $client.blog.article.useQuery({ page: value, perPage: 10, terms: search.value }).then(res => {
-    data.value = res.data.value
-  })
+  replace({ query: { page: value } })
 })
 
 watch(search, (value) => {
   if (searchDebounce.value) clearTimeout(searchDebounce.value)
-  searchDebounce.value = setTimeout(() => 
-    $client.blog.article.useQuery({ page: 1, perPage: 10, terms: value })
-    .then(res => {
-      data.value = res.data.value
-    })
-  , 1000)
+  searchDebounce.value = setTimeout(() => {
+    page.value = 1
+  }, 1000)
+})
+
+watchEffect(() => {
+  if (page.value > totalPages.value) {
+    page.value = totalPages.value
+  }
 })
 
 useSeoMeta({
-  title: 'Blog',
-  description: 
-  "Blog menarik yang ditulis dengan berbagai tema menarik seputar teknologi, pengalaman pribadi, serta tips - tips yang mungkin berguna",
-  ogDescription:
-  "Blog menarik yang ditulis dengan berbagai tema menarik seputar teknologi, pengalaman pribadi, serta tips - tips yang mungkin berguna",
+  title: t('blog.seoTitle'),
+  description: t('blog.seoDescription'),
+  ogDescription: t('blog.seoDescription'),
   ogUrl: runtimeConfig.appUrl + fullPath,
 })
 
 defineOgImageComponent('OgDefault', {
-  title: 'Blog',
-  description: 'Kumpulan - kumpulan artikel yang telah ditulis untuk membahas minat dan kesukaan penulis',
-  siteLogo: 'https://cbs.ambrizal.net/assets/Logo_Apps_White.png',
+  title: t('blog.seoTitle'),
+  description: t('blog.ogDescription'),
+  siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
 useHead({
   link: [
     {
       rel: "canonical",
-      href: runtimeConfig.appUrl + fullPath,
+      // The blog exists only in Indonesian, so /en/blog canonicalizes to /blog.
+      href: runtimeConfig.appUrl + fullPath.replace(/^\/en(?=\/|$)/, ''),
     },
   ],  
 })
 </script>
 
 <template>
-  <div class="flex md:flex-row flex-col gap-2">
-    <div class="w-full md:w-9/12 px-8 py-4">
-      <h1 class="hidden">Blog</h1>
+  <div class="container flex md:flex-row flex-col gap-4 py-4">
+    <div class="w-full md:w-9/12">
+      <SectionHeading command="ls ./blog" />
+      <h1 class="sr-only">Blog</h1>
+      <BlogLangNotice class="mb-4" />
       <div id="search">
-        <UInput v-model="search" size="xl" placeholder="Silakan masukan keyword judul yang ingin dicari..." />
+        <UInput v-model="search" size="xl" icon="i-heroicons-magnifying-glass" :placeholder="t('blog.searchPlaceholder')" />
       </div>
 
-      <div v-if="data?.article.length === 0" class="bg-gray-200 border-gray-400 dark:bg-gray-800 dark:border-gray-600 border p-4 rounded-md my-4">
-        <div class="text-center">
-          <UIcon name="i-heroicons-exclamation-triangle" class="text-[120px] my-12 text-red-500" />
+      <TerminalWindow v-if="filteredArticles.length === 0" title="bash — grep" class="my-4">
+        <div class="font-mono text-sm leading-7">
+          <div><span class="text-green-600 dark:text-green-400">$</span> grep -ri "{{ search }}" ./blog</div>
+          <div class="text-red-500">{{ t('blog.noMatches') }}</div>
+          <div class="text-gray-500 dark:text-gray-400 mt-2">
+            {{ t('blog.noMatchesHint') }}
+          </div>
+          <div class="mt-4 flex flex-wrap gap-3 items-center">
+            <button type="button" class="term-btn" @click="search = ''">
+              <UIcon name="i-heroicons-x-mark" dynamic /> {{ t('blog.resetSearch') }}
+            </button>
+            <span><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></span>
+          </div>
         </div>
-        <div class="text-center text-lg">Artikel yang anda cari tidak ada atau tidak ketemu atau memang sudah habis, coba melakukan pencarian menggunakan keyword yang lain atau kembali ke halaman sebelumnya</div>
-      </div>
-      <BlogCard v-for="blog in data?.article" :key="blog.id" :blog="blog" class="my-4" />
+      </TerminalWindow>
+      <BlogCard v-for="blog in paginatedArticles" :key="blog._path" :blog="blog" class="my-4" />
 
-      <div class="flex justify-center">
-        <UPagination v-if="status === 'success'" v-model="page" :page-count="data?.pagination.per_page" :total="data?.pagination.total_item" show-last show-first />
+      <div v-if="totalPages > 1" class="flex justify-center">
+        <UPagination v-model="page" :page-count="perPage" :total="filteredArticles.length" show-last show-first />
       </div>
     </div>
-    <div class="md:w-3/12 py-4 mx-8 md:mx-0 md:mr-8">
+    <div class="md:w-3/12 py-4">
       <ClientOnly>
         <Adsbygoogle
           ad-slot="6710381184"
@@ -87,13 +118,18 @@ useHead({
         />
       </ClientOnly>
       <div class="h-2" />
-      <div class="sticky top-1">
-        <CompTitle label="Komentar Terakhir" />
-        <div class="border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900">
-          <div class="px-4 py-2 border-b border-gray-300 dark:border-gray-600" v-for="comment in comments" :key="comment.id">
-            <div class="font-semibold">{{ comment.name }}</div>
-            <div>{{ comment.message }}</div>
-          </div>
+      <div class="sticky top-20">
+        <SectionHeading command="cat ./links" />
+        <div class="flex flex-col gap-2 pt-2">
+          <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
+            {{ t('blog.sidebarSnippet') }}
+          </UButton>
+          <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
+            {{ t('blog.sidebarGlints') }}
+          </UButton>
+          <UButton block color="gray" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
+            {{ t('blog.sidebarEmail') }}
+          </UButton>
         </div>
       </div>
     </div>
