@@ -1,35 +1,55 @@
 <script setup lang="ts">
-import type { ItemList } from 'schema-dts'
-const { $client } = useNuxtApp()
 const { query, fullPath } = useRoute()
 const { public: runtimeConfig } = useRuntimeConfig()
 const { replace } = useRouter()
 
-const page = useState('page', () => Number(query.page?.toString() ?? '1'))
-const search = useState('search', () => '')
+const { data: articles } = await useAsyncData('blog-articles', () =>
+  queryContent('/articles')
+    .where({ published: true })
+    .sort({ date: -1 })
+    .only(['_path', 'title', 'description', 'date', 'thumbnail'])
+    .find()
+)
+
+const perPage = 10
+const search = ref('')
 const searchDebounce = ref<NodeJS.Timeout>()
+const page = ref(Number(query.page?.toString() ?? '1'))
 
-const { data, status } = await $client.blog.article.useQuery({ page: Number(query.page?.toString() ?? '1'), perPage: 10 })
+const filteredArticles = computed(() => {
+  const terms = search.value.trim().toLowerCase()
+  if (!terms) return articles.value ?? []
+  return (articles.value ?? []).filter((article) =>
+    [article.title, article.description].some((field) =>
+      field?.toLowerCase().includes(terms)
+    )
+  )
+})
 
-const { data: comments, status: commentStatus } = await $client.blog.comments.useQuery()
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil(filteredArticles.value.length / perPage))
+)
+
+const paginatedArticles = computed(() => {
+  const start = (page.value - 1) * perPage
+  return filteredArticles.value.slice(start, start + perPage)
+})
 
 watch(page, (value) => {
-  replace({ query: {
-    page: value
-  } })
-  $client.blog.article.useQuery({ page: value, perPage: 10, terms: search.value }).then(res => {
-    data.value = res.data.value
-  })
+  replace({ query: { page: value } })
 })
 
 watch(search, (value) => {
   if (searchDebounce.value) clearTimeout(searchDebounce.value)
-  searchDebounce.value = setTimeout(() => 
-    $client.blog.article.useQuery({ page: 1, perPage: 10, terms: value })
-    .then(res => {
-      data.value = res.data.value
-    })
-  , 1000)
+  searchDebounce.value = setTimeout(() => {
+    page.value = 1
+  }, 1000)
+})
+
+watchEffect(() => {
+  if (page.value > totalPages.value) {
+    page.value = totalPages.value
+  }
 })
 
 useSeoMeta({
@@ -44,7 +64,7 @@ useSeoMeta({
 defineOgImageComponent('OgDefault', {
   title: 'Blog',
   description: 'Kumpulan - kumpulan artikel yang telah ditulis untuk membahas minat dan kesukaan penulis',
-  siteLogo: 'https://cbs.ambrizal.net/assets/Logo_Apps_White.png',
+  siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
 useHead({
@@ -65,16 +85,16 @@ useHead({
         <UInput v-model="search" size="xl" placeholder="Silakan masukan keyword judul yang ingin dicari..." />
       </div>
 
-      <div v-if="data?.article.length === 0" class="bg-gray-200 border-gray-400 dark:bg-gray-800 dark:border-gray-600 border p-4 rounded-md my-4">
+      <div v-if="filteredArticles.length === 0" class="bg-gray-200 border-gray-400 dark:bg-gray-800 dark:border-gray-600 border p-4 rounded-md my-4">
         <div class="text-center">
           <UIcon name="i-heroicons-exclamation-triangle" class="text-[120px] my-12 text-red-500" />
         </div>
         <div class="text-center text-lg">Artikel yang anda cari tidak ada atau tidak ketemu atau memang sudah habis, coba melakukan pencarian menggunakan keyword yang lain atau kembali ke halaman sebelumnya</div>
       </div>
-      <BlogCard v-for="blog in data?.article" :key="blog.id" :blog="blog" class="my-4" />
+      <BlogCard v-for="blog in paginatedArticles" :key="blog._path" :blog="blog" class="my-4" />
 
-      <div class="flex justify-center">
-        <UPagination v-if="status === 'success'" v-model="page" :page-count="data?.pagination.per_page" :total="data?.pagination.total_item" show-last show-first />
+      <div v-if="totalPages > 1" class="flex justify-center">
+        <UPagination v-model="page" :page-count="perPage" :total="filteredArticles.length" show-last show-first />
       </div>
     </div>
     <div class="md:w-3/12 py-4 mx-8 md:mx-0 md:mr-8">
@@ -88,12 +108,17 @@ useHead({
       </ClientOnly>
       <div class="h-2" />
       <div class="sticky top-1">
-        <CompTitle label="Komentar Terakhir" />
-        <div class="border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900">
-          <div class="px-4 py-2 border-b border-gray-300 dark:border-gray-600" v-for="comment in comments" :key="comment.id">
-            <div class="font-semibold">{{ comment.name }}</div>
-            <div>{{ comment.message }}</div>
-          </div>
+        <CompTitle label="Tautan" />
+        <div class="flex flex-col gap-2 pt-2">
+          <UButton block color="black" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
+            My Github Snippet
+          </UButton>
+          <UButton block color="black" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
+            My Glints Account
+          </UButton>
+          <UButton block color="black" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
+            Send Me An Email
+          </UButton>
         </div>
       </div>
     </div>

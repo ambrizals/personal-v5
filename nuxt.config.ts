@@ -1,9 +1,26 @@
-import "./env/server";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import matter from "gray-matter";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+/** Slugs (filename without `.md`) + lastmod of files whose frontmatter is `published !== false`. */
+function publishedContent(dir: string): { slug: string; updatedAt?: string }[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .flatMap((entry) => {
+      const { data } = matter(readFileSync(join(dir, entry.name), "utf-8"));
+      if (data.published === false) return [];
+      return [{ slug: entry.name.replace(/\.md$/, ""), updatedAt: data.updatedAt }];
+    });
+}
+
 export default defineNuxtConfig({
   ssr: true,
+
   modules: [
+    "@nuxt/content",
     "@nuxt/ui",
     "@nuxt/image",
     "nuxt-disqus",
@@ -14,11 +31,35 @@ export default defineNuxtConfig({
     "nuxt-gtag",
   ],
 
+  $development: {
+    // Dev-only. @nuxtjs/tailwindcss >= 6.14 (pulled in by @nuxt/ui) regenerates its config on every
+    // `pages:extend`; on the pinned Nuxt 3.15.2 that re-triggers itself forever (hundreds of app
+    // regenerations/min -> repeated "'manifest-route-rule' middleware already exists" warning, a
+    // 100MB+ tailwind types file, dev server never answers). "strict" only reloads when the page or
+    // component list really changes. Production / `nuxt generate` are not affected.
+    tailwindcss: {
+      experimental: { strictScanContentPaths: true },
+    },
+    // Dev has no builds to compare, so the app manifest is useless there. It also removes the leftover
+    // "'manifest-route-rule' middleware already exists" warning (the middleware path is re-registered
+    // with/without a file extension on each regeneration).
+    experimental: { appManifest: false },
+  },
+
   devServer: {
     port: 3000,
   },
 
-  css: ["~/assets/css/reset-markdown.css", "~/assets/css/reset-disqus.css"],
+  css: ["~/assets/css/blog.css", "~/assets/css/reset-disqus.css"],
+
+  content: {
+    highlight: {
+      theme: {
+        default: "github-light",
+        dark: "github-dark",
+      },
+    },
+  },
 
   gtag: {
     id: "G-DTD922V4TP",
@@ -51,13 +92,17 @@ export default defineNuxtConfig({
     dirs: [{ path: "./components", extensions: ["vue"], pathPrefix: false }],
   },
 
-  build: {
-    transpile: ["trpc-nuxt"],
-  },
-
   nitro: {
-    experimental: {
-      tasks: true,
+    compatibilityDate: "2026-08-05",
+    prerender: {
+      routes: [
+        "/",
+        "/blog",
+        "/p/project",
+        "/p/about",
+        ...publishedContent("./content/articles").map(({ slug }) => `/blog/${slug}`),
+        ...publishedContent("./content/pages").map(({ slug }) => `/p/${slug}`),
+      ],
     },
   },
 
@@ -73,38 +118,34 @@ export default defineNuxtConfig({
 
   sitemap: {
     excludeAppSources: true,
-    sitemaps: {
-      pages: {
-        urls: () => {
-          return [
-            {
-              loc: "/",
-              changefreq: "monthly",
-              priority: 1,
-            },
-            {
-              loc: "/blog",
-              changefreq: "weekly",
-              priority: 0.7,
-            },
-            {
-              loc: "/p/project",
-              changefreq: "monthly",
-              priority: 1,
-            },
-            {
-              loc: "/p/about",
-              changefreq: "monthly",
-              priority: 0.7,
-            },
-          ];
-        },
+    urls: () => [
+      {
+        loc: "/",
+        changefreq: "monthly",
+        priority: 1,
       },
-      blog: {
-        sources: ["/api/__sitemap__/blog"],
+      {
+        loc: "/blog",
+        changefreq: "weekly",
+        priority: 0.7,
       },
-    },
-    cacheMaxAgeSeconds: 3600,
+      {
+        loc: "/p/project",
+        changefreq: "monthly",
+        priority: 1,
+      },
+      {
+        loc: "/p/about",
+        changefreq: "monthly",
+        priority: 0.7,
+      },
+      ...publishedContent("./content/articles").map(({ slug, updatedAt }) => ({
+        loc: `/blog/${slug}`,
+        changefreq: "monthly",
+        priority: 1,
+        lastmod: updatedAt,
+      })),
+    ],
   },
 
   runtimeConfig: {
@@ -112,9 +153,10 @@ export default defineNuxtConfig({
       appUrl: process.env.NUXT_PUBLIC_APP_URL,
       assetUrl: process.env.NUXT_PUBLIC_ASSET_URL,
     },
-    port: Number(process.env.PORT ?? "3000"), // default: 3000
-    rootDirectory: process.cwd(),
-    serverUrl: process.env.NUXT_PUBLIC_SERVER_URL,
+  },
+
+  site: {
+    url: process.env.NUXT_PUBLIC_APP_URL || "http://localhost:3000",
   },
 
   schemaOrg: {
@@ -130,4 +172,6 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  compatibilityDate: "2026-12-14"
 });

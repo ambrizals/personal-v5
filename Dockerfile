@@ -1,36 +1,33 @@
-# Stage 1: Build the project
-FROM --platform=linux/amd64 node:lts-alpine AS builder
+# Stage 1: Build the static site
+# Public URLs are baked into the build (runtimeConfig is inlined at generate time).
+ARG NUXT_PUBLIC_APP_URL=http://localhost:3000
+ARG NUXT_PUBLIC_ASSET_URL=http://localhost:3000/ias
 
-# Set the working directory
+FROM --platform=linux/amd64 node:20-alpine AS builder
+
+ARG NUXT_PUBLIC_APP_URL
+ARG NUXT_PUBLIC_ASSET_URL
+ENV NUXT_PUBLIC_APP_URL=$NUXT_PUBLIC_APP_URL
+ENV NUXT_PUBLIC_ASSET_URL=$NUXT_PUBLIC_ASSET_URL
+
 WORKDIR /app
 
-# Copy package.json and package-lock.json (or yarn.lock) to the working directory
+# Install dependencies (package versions are pinned in package.json + overrides)
 COPY package*.json ./
-
-# Install dependencies
 RUN npm install
 
-# Copy the rest of the application code to the working directory
+# Copy the rest of the application code (content/, public/, etc.)
 COPY . .
 
-# Build the Nuxt.js project
-RUN npm run build
+# Generate the static site into .output/public
+RUN npm run generate
 
-# Stage 2: Create the production image
-FROM --platform=linux/amd64 node:lts-alpine
+# Stage 2: Serve the static output with nginx
+FROM --platform=linux/amd64 nginx:alpine
 
-# Set the working directory
-WORKDIR /app
+COPY --from=builder /app/.output/public /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy only the build output and package.json/package-lock.json to the production image
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/.output ./.output
+EXPOSE 80
 
-# Install only production dependencies
-RUN npm install --only=production
-
-# Expose the port that the application will run on
-EXPOSE 3000
-
-# Specify the command to run the application
-CMD ["node", ".output/server/index.mjs"]
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { MY_RESUME_LINK } from '~/constant/header'
-const { $client } = useNuxtApp()
-
 const { public: runtimeConfig } = useRuntimeConfig()
-const { data: blogs } = await $client.blog.article.useQuery({ page: 1, perPage: 2 })
+
+const { data: blogs } = await useAsyncData('home-blogs', () =>
+  queryContent('/articles')
+    .where({ published: true })
+    .sort({ date: -1 })
+    .limit(2)
+    .only(['_path', 'title', 'description', 'date', 'thumbnail'])
+    .find()
+)
+
 const isResumeOpen = ref(false)
 
 useSeoMeta({
@@ -25,7 +32,7 @@ useSchemaOrg([
 defineOgImageComponent('OgDefault', {
   title: 'Hello',
   description: 'Selamat datang di personal web ambrizal',
-  siteLogo: 'https://cbs.ambrizal.net/assets/Logo_Apps_White.png',
+  siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
 
@@ -56,13 +63,10 @@ function toggleResume() {
     </div>
     <div class="h-4" />
     <div class="px-4">
-      <!-- <div v-if="pending">
-        Loading...
-      </div> -->
       <div class="flex flex-col md:flex-row justify-between gap-4">
         <BlogCard
-          v-for="blog in blogs?.article"
-          :key="blog.id"
+          v-for="blog in blogs"
+          :key="blog._path"
           :blog="blog"
         >
         </BlogCard>
