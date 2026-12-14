@@ -1,8 +1,8 @@
 ---
 title: "Kwarda Jawa Barat: Mobile App"
-description: "Mobile application built with Flutter from an existing UI design."
+description: "Aplikasi mobile yang dibangun dengan Flutter dari desain UI yang sudah ada."
 role: "Mobile Developer, Flutter (Freelance)"
-period: "Jul 2021 – Aug 2021"
+period: "Jul 2021 – Agu 2021"
 tech: ["Flutter", "Dart", "BLoC", "Provider"]
 links:
   - label: "Google Play"
@@ -14,10 +14,10 @@ date: '2021-07-01T00:00:00.000Z'
 updatedAt: '2021-08-31T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-Short freelance engagement turning a finished design into a mobile app.
+Pekerjaan freelance singkat untuk mengubah desain yang sudah jadi menjadi aplikasi mobile.
 
-## What I did
+## Yang saya kerjakan
 
-- Sliced and built the UI design into a Flutter application, using BLoC and Provider for state management.
+- Mengubah desain UI menjadi aplikasi Flutter, menggunakan BLoC dan Provider untuk manajemen state.

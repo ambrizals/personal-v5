@@ -1,7 +1,7 @@
 ---
 title: "Biomedika: Internal Logistics App"
-description: "Internal web app for branch logistics: purchase requests, purchase orders, delivery notes, stock and transfers."
-role: "Backend Engineer & DevOps (Full Time)"
+description: "Aplikasi web internal untuk logistik cabang: permintaan pembelian, purchase order, surat jalan, stok dan transfer barang."
+role: "Backend Engineer & DevOps (Penuh Waktu)"
 period: "2024 – 2025"
 tech: ["TypeScript", "Node.js", "Python", "AsyncIO", "PostgreSQL"]
 cover: biomedika-logistics/01.jpg
@@ -11,29 +11,29 @@ date: '2024-07-01T00:00:00.000Z'
 updatedAt: '2025-05-31T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-The second-year project at Biomedika Laboratory Clinic: an internal logistics system for the clinic's branches, covering purchase requests (PR), purchase orders, delivery notes (surat jalan), stock per warehouse, item transfers between branches, and usage and delivery reports.
+Proyek tahun kedua di Biomedika Laboratory Clinic: sistem logistik internal untuk cabang-cabang klinik, mencakup permintaan pembelian (PR), purchase order, surat jalan, stok per gudang, transfer barang antar cabang, serta laporan pemakaian dan pengiriman.
 
-## What I did
+## Yang saya kerjakan
 
-- Built backend services for the logistics workflows in TypeScript/Node.js.
-- Designed data pipelines for summarized finance calculation and stock movement using Python (AsyncIO).
+- Membangun layanan backend untuk alur kerja logistik dengan TypeScript/Node.js.
+- Merancang pipeline data untuk perhitungan keuangan ringkas dan pergerakan stok menggunakan Python (AsyncIO).
 
-## Screenshots
+## Tangkapan layar
 
 ::div{.gallery}
-![Purchase request (PR) recap per branch and category](/ias/projects/biomedika-logistics/01.jpg)
-![Logistics app screenshot 2](/ias/projects/biomedika-logistics/02.jpg)
-![Logistics app screenshot 3](/ias/projects/biomedika-logistics/03.jpg)
-![Logistics app screenshot 4](/ias/projects/biomedika-logistics/04.jpg)
-![Logistics app screenshot 5](/ias/projects/biomedika-logistics/05.jpg)
-![Logistics app screenshot 6](/ias/projects/biomedika-logistics/06.jpg)
-![Logistics app screenshot 7](/ias/projects/biomedika-logistics/07.jpg)
-![Delivery note (surat jalan) detail](/ias/projects/biomedika-logistics/08.jpg)
-![Logistics app screenshot 9](/ias/projects/biomedika-logistics/09.jpg)
-![Logistics app screenshot 10](/ias/projects/biomedika-logistics/10.jpg)
-![Logistics app screenshot 11](/ias/projects/biomedika-logistics/11.jpg)
-![Logistics app screenshot 12](/ias/projects/biomedika-logistics/12.jpg)
-![Logistics app screenshot 13](/ias/projects/biomedika-logistics/13.jpg)
+![Rekap permintaan pembelian (PR) per cabang dan kategori](/ias/projects/biomedika-logistics/01.jpg)
+![Tangkapan layar aplikasi logistik 2](/ias/projects/biomedika-logistics/02.jpg)
+![Tangkapan layar aplikasi logistik 3](/ias/projects/biomedika-logistics/03.jpg)
+![Tangkapan layar aplikasi logistik 4](/ias/projects/biomedika-logistics/04.jpg)
+![Tangkapan layar aplikasi logistik 5](/ias/projects/biomedika-logistics/05.jpg)
+![Tangkapan layar aplikasi logistik 6](/ias/projects/biomedika-logistics/06.jpg)
+![Tangkapan layar aplikasi logistik 7](/ias/projects/biomedika-logistics/07.jpg)
+![Detail surat jalan](/ias/projects/biomedika-logistics/08.jpg)
+![Tangkapan layar aplikasi logistik 9](/ias/projects/biomedika-logistics/09.jpg)
+![Tangkapan layar aplikasi logistik 10](/ias/projects/biomedika-logistics/10.jpg)
+![Tangkapan layar aplikasi logistik 11](/ias/projects/biomedika-logistics/11.jpg)
+![Tangkapan layar aplikasi logistik 12](/ias/projects/biomedika-logistics/12.jpg)
+![Tangkapan layar aplikasi logistik 13](/ias/projects/biomedika-logistics/13.jpg)
 ::

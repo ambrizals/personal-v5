@@ -28,6 +28,7 @@
     "@egoist/tailwindcss-icons": "^1.7.4",
     "@nuxt/content": "2.13.4",
     "@nuxt/ui": "2.22.3",
+    "@nuxtjs/i18n": "^9.5.6",
     "date-fns": "^3.6.0",
     "medium-zoom": "^1.1.0",
     "schema-dts": "^1.1.2",

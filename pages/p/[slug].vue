@@ -5,15 +5,16 @@ import mediumZoom from 'medium-zoom'
 
 const { public: runtimeConfig } = useRuntimeConfig()
 const { params, fullPath } = useRoute()
+const { t, locale } = useI18n()
 
-const { data } = await useAsyncData(`page-${params.slug}`, () =>
+const { data } = await useAsyncData(`page-${params.slug}-${locale.value}`, () =>
   queryContent('/pages')
-    .where({ _path: `/pages/${params.slug}`, published: true })
+    .where({ _path: `/pages/${params.slug}`, _locale: locale.value, published: true })
     .findOne()
 )
 
 if (!data.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+  throw createError({ statusCode: 404, statusMessage: t('about.notFound') })
 }
 
 const doc = computed(() => data.value)

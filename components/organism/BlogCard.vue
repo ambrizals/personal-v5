@@ -13,6 +13,8 @@ export interface BlogCardArticle {
   thumbnail?: string
 }
 
+const { locale } = useI18n()
+
 const props = withDefaults(defineProps<{
   blog: BlogCardArticle
   override?: {
@@ -29,8 +31,9 @@ const thumbnail = computed(() =>
   !props.blog.thumbnail || thumbnailFailed.value ? DEFAULT_THUMBNAIL : props.blog.thumbnail
 )
 
+const localePath = useLocalePath()
 const link = computed(() =>
-  props.override?.to ?? `/blog/${slugFromPath(props.blog._path)}`
+  props.override?.to ?? localePath(`/blog/${slugFromPath(props.blog._path)}`)
 )
 </script>
 
@@ -46,7 +49,7 @@ const link = computed(() =>
         <NuxtImg itemprop="image" class="object-cover w-full h-full" provider="localEnhance" :src="`thumbnails/${thumbnail}`" :alt="blog.title" @error="thumbnailFailed = true" />
       </div>
       <div class="flex flex-col flex-1 min-w-0">
-        <div class="font-mono text-xs text-gray-500 dark:text-gray-400" itemprop="datePublished">{{ formatDate(blog.date) }}</div>
+        <div class="font-mono text-xs text-gray-500 dark:text-gray-400" itemprop="datePublished">{{ formatDate(blog.date, undefined, locale) }}</div>
         <NuxtLink :to="link" class="hover:text-green-600 dark:hover:text-green-400">
           <h2 class="text-lg md:text-xl font-bold leading-snug" itemprop="name">{{ blog.title }}</h2>
         </NuxtLink>

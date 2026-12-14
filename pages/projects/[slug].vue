@@ -3,16 +3,18 @@ import 'medium-zoom/dist/style.css'
 import mediumZoom from 'medium-zoom'
 
 const { params, fullPath } = useRoute()
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const { public: runtimeConfig } = useRuntimeConfig()
 
-const { data } = await useAsyncData(`project-${params.slug}`, () =>
+const { data } = await useAsyncData(`project-${params.slug}-${locale.value}`, () =>
   queryContent('/projects')
-    .where({ _path: `/projects/${params.slug}`, published: true })
+    .where({ _path: `/projects/${params.slug}`, _locale: locale.value, published: true })
     .findOne()
 )
 
 if (!data.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Project not found' })
+  throw createError({ statusCode: 404, statusMessage: t('projects.notFound') })
 }
 
 const doc = computed(() => data.value)
@@ -28,7 +30,7 @@ useSeoMeta({
 defineOgImageComponent('OgDefault', {
   title: doc.value?.title,
   description: doc.value?.description,
-  subPage: 'Project',
+  subPage: t('projects.seoTitle'),
   siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
@@ -43,7 +45,7 @@ onMounted(() => {
 
 <template>
   <div class="container py-8">
-    <NuxtLink to="/p/project" class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">← cd ../projects</NuxtLink>
+    <NuxtLink :to="localePath('/p/project')" class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">{{ t('projects.back') }}</NuxtLink>
     <div class="py-6 border-b border-gray-200 dark:border-gray-800">
       <h1 class="text-3xl md:text-4xl font-bold">{{ doc?.title }}</h1>
       <div v-if="doc?.period || doc?.role" class="font-mono text-sm text-green-600 dark:text-green-400 mt-2">
@@ -55,10 +57,10 @@ onMounted(() => {
       </div>
       <div v-if="doc?.repo || doc?.demo || doc?.links?.length" class="flex flex-wrap gap-3 mt-4">
         <a v-if="doc?.repo" :href="doc.repo" target="_blank" rel="noopener" class="term-btn">
-          <UIcon name="i-mdi-github" dynamic /> Repository
+          <UIcon name="i-mdi-github" dynamic /> {{ t('projects.repo') }}
         </a>
         <a v-if="doc?.demo" :href="doc.demo" target="_blank" rel="noopener" class="term-btn">
-          <UIcon name="i-heroicons-arrow-top-right-on-square" dynamic /> Live demo
+          <UIcon name="i-heroicons-arrow-top-right-on-square" dynamic /> {{ t('projects.demo') }}
         </a>
         <a v-for="l in doc?.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="term-btn">
           <UIcon :name="l.icon || 'i-heroicons-arrow-top-right-on-square'" dynamic /> {{ l.label }}

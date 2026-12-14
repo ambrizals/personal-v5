@@ -4,17 +4,33 @@ import matter from "gray-matter";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
-/** Slugs (filename without `.md`) + lastmod of files whose frontmatter is `published !== false`. */
-function publishedContent(dir: string): { slug: string; updatedAt?: string }[] {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .flatMap((entry) => {
-      const { data } = matter(readFileSync(join(dir, entry.name), "utf-8"));
-      if (data.published === false) return [];
-      return [{ slug: entry.name.replace(/\.md$/, ""), updatedAt: data.updatedAt }];
-    });
+/**
+ * Slugs (filename without `.md`) + lastmod of files whose frontmatter is `published !== false`.
+ * Indonesian (default locale) lives in `./content/<name>`, English in `./content/en/<name>`
+ * (Nuxt Content v2 reads the locale from the first path segment). Each slug is returned once
+ * with the locales that have a file for it.
+ */
+function publishedContent(dir: string): { slug: string; updatedAt?: string; locales: string[] }[] {
+  const bySlug = new Map<string, { slug: string; updatedAt?: string; locales: string[] }>();
+  const name = dir.replace(/^\.\/content\//, "");
+  for (const [locale, folder] of [["id", dir], ["en", `./content/en/${name}`]] as const) {
+    if (!existsSync(folder)) continue;
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+      const { data } = matter(readFileSync(join(folder, entry.name), "utf-8"));
+      if (data.published === false) continue;
+      const slug = entry.name.replace(/\.md$/, "");
+      const item = bySlug.get(slug) ?? { slug, updatedAt: data.updatedAt, locales: [] };
+      item.locales.push(locale);
+      item.updatedAt = item.updatedAt ?? data.updatedAt;
+      bySlug.set(slug, item);
+    }
+  }
+  return [...bySlug.values()];
 }
+
+/** Route prefix for a locale: Indonesian is the default and unprefixed. */
+const localePrefix = (locale: string) => (locale === "id" ? "" : `/${locale}`);
 
 export default defineNuxtConfig({
   ssr: true,
@@ -29,7 +45,25 @@ export default defineNuxtConfig({
     "@nuxtjs/sitemap",
     "nuxt-og-image",
     "nuxt-gtag",
+    "@nuxtjs/i18n",
   ],
+
+  i18n: {
+    // Indonesian keeps today's URLs; English lives under /en. No browser-language redirect:
+    // this is a static site and canonical URLs must stay stable.
+    strategy: "prefix_except_default",
+    defaultLocale: "id",
+    detectBrowserLanguage: false,
+    baseUrl: process.env.NUXT_PUBLIC_APP_URL || "http://localhost:3000",
+    // Keep locale files in ./locales (v9 would otherwise look in ./i18n/locales).
+    restructureDir: false,
+    langDir: "locales",
+    bundle: { optimizeTranslationDirective: false },
+    locales: [
+      { code: "id", language: "id-ID", name: "Indonesia", file: "id.json" },
+      { code: "en", language: "en-US", name: "English", file: "en.json" },
+    ],
+  },
 
   $development: {
     // Dev-only. @nuxtjs/tailwindcss >= 6.14 (pulled in by @nuxt/ui) regenerates its config on every
@@ -53,6 +87,9 @@ export default defineNuxtConfig({
   css: ["~/assets/css/terminal.css", "~/assets/css/blog.css", "~/assets/css/reset-disqus.css"],
 
   content: {
+    // `content/en/**` = English; everything else is Indonesian (default).
+    defaultLocale: "id",
+    locales: ["id", "en"],
     highlight: {
       theme: {
         default: "github-light",
@@ -105,9 +142,18 @@ export default defineNuxtConfig({
         "/blog",
         "/p/project",
         "/p/about",
-        ...publishedContent("./content/articles").map(({ slug }) => `/blog/${slug}`),
-        ...publishedContent("./content/pages").map(({ slug }) => `/p/${slug}`),
-        ...publishedContent("./content/projects").map(({ slug }) => `/projects/${slug}`),
+        "/en",
+        "/en/blog",
+        "/en/p/project",
+        "/en/p/about",
+        // Blog articles exist only in Indonesian, but /en/blog/<slug> shows them with a notice.
+        ...publishedContent("./content/articles").flatMap(({ slug }) => [`/blog/${slug}`, `/en/blog/${slug}`]),
+        ...publishedContent("./content/pages").flatMap(({ slug, locales }) =>
+          locales.map((l) => `${localePrefix(l)}/p/${slug}`)
+        ),
+        ...publishedContent("./content/projects").flatMap(({ slug, locales }) =>
+          locales.map((l) => `${localePrefix(l)}/projects/${slug}`)
+        ),
       ],
     },
   },
@@ -123,41 +169,45 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
+    // One /sitemap.xml (the old URL is linked from robots/search engines); hreflang alternatives are listed explicitly below.
+    autoI18n: false,
     excludeAppSources: true,
-    urls: () => [
-      {
-        loc: "/",
-        changefreq: "monthly",
-        priority: 1,
-      },
-      {
-        loc: "/blog",
-        changefreq: "weekly",
-        priority: 0.7,
-      },
-      {
-        loc: "/p/project",
-        changefreq: "monthly",
-        priority: 1,
-      },
-      {
-        loc: "/p/about",
-        changefreq: "monthly",
-        priority: 0.7,
-      },
-      ...publishedContent("./content/articles").map(({ slug, updatedAt }) => ({
-        loc: `/blog/${slug}`,
-        changefreq: "monthly",
-        priority: 1,
-        lastmod: updatedAt,
-      })),
-      ...publishedContent("./content/projects").map(({ slug, updatedAt }) => ({
-        loc: `/projects/${slug}`,
-        changefreq: "monthly",
-        priority: 0.8,
-        lastmod: updatedAt,
-      })),
-    ],
+    urls: () => {
+      const alt = (path: string, locales: string[]) =>
+        locales.length > 1
+          ? locales.map((l) => ({ hreflang: l === "id" ? "id-ID" : "en-US", href: `${localePrefix(l)}${path}` }))
+          : undefined;
+      const both = ["id", "en"];
+      const staticPages = (path: string, changefreq: string, priority: number) =>
+        both.map((l) => ({
+          loc: `${localePrefix(l)}${path}` || "/",
+          changefreq,
+          priority,
+          alternatives: alt(path, both),
+        }));
+      return [
+        ...staticPages("/", "monthly", 1),
+        // The blog is Indonesian only, so the English list page is not advertised.
+        { loc: "/blog", changefreq: "weekly", priority: 0.7 },
+        ...staticPages("/p/project", "monthly", 1),
+        ...staticPages("/p/about", "monthly", 0.7),
+        ...publishedContent("./content/articles").map(({ slug, updatedAt }) => ({
+          loc: `/blog/${slug}`,
+          changefreq: "monthly",
+          priority: 1,
+          lastmod: updatedAt,
+        })),
+        ...publishedContent("./content/projects").flatMap(({ slug, updatedAt, locales }) =>
+          locales.map((l) => ({
+            loc: `${localePrefix(l)}/projects/${slug}`,
+            changefreq: "monthly",
+            priority: 0.8,
+            lastmod: updatedAt,
+            alternatives: alt(`/projects/${slug}`, locales),
+          }))
+        ),
+      ];
+    },
   },
 
   runtimeConfig: {

@@ -1,8 +1,8 @@
 ---
 title: "SMK Prshanti Nilayam: Registration Portal"
-description: "Student registration portal built with Laravel."
+description: "Portal pendaftaran siswa yang dibangun dengan Laravel."
 role: "Full Stack Developer (Freelance)"
-period: "Aug 2018 – Oct 2018"
+period: "Agu 2018 – Okt 2018"
 tech: ["Laravel", "PHP"]
 featured: false
 order: 9
@@ -10,10 +10,10 @@ date: '2018-08-01T00:00:00.000Z'
 updatedAt: '2018-10-31T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-A registration site for student intake.
+Situs pendaftaran untuk penerimaan siswa baru.
 
-## What I did
+## Yang saya kerjakan
 
-- Created the student registration portal using Laravel as the full-stack framework.
+- Membuat portal pendaftaran siswa menggunakan Laravel sebagai framework full-stack.

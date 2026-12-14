@@ -15,8 +15,10 @@ export interface ProjectCardItem {
 }
 
 const props = defineProps<{ project: ProjectCardItem }>()
+const { t } = useI18n()
+const localePath = useLocalePath()
 
-const link = computed(() => `/projects/${slugFromPath(props.project._path)}`)
+const link = computed(() => localePath(`/projects/${slugFromPath(props.project._path)}`))
 </script>
 
 <template>
@@ -43,10 +45,10 @@ const link = computed(() => `/projects/${slugFromPath(props.project._path)}`)
       </div>
       <div v-if="project.repo || project.demo || project.links?.length" class="relative z-10 flex flex-wrap gap-x-4 gap-y-1 pt-2 font-mono text-xs">
         <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
-          <UIcon name="i-mdi-github" /> repo
+          <UIcon name="i-mdi-github" /> {{ t('projects.cardRepo') }}
         </a>
         <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
-          <UIcon name="i-heroicons-arrow-top-right-on-square" /> live
+          <UIcon name="i-heroicons-arrow-top-right-on-square" /> {{ t('projects.cardLive') }}
         </a>
         <a v-for="l in project.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
           <UIcon :name="l.icon || 'i-heroicons-arrow-top-right-on-square'" /> {{ l.label.toLowerCase() }}

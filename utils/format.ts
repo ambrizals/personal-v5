@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { enUS, id as idLocale } from "date-fns/locale";
 
 /**
  * Format a date value (Date object, ISO string, or nullish) for display.
@@ -7,12 +8,13 @@ import { format } from "date-fns";
  */
 export function formatDate(
   value: string | Date | null | undefined,
-  pattern = "dd MMM, yyyy"
+  pattern = "dd MMM, yyyy",
+  locale: string = "id"
 ): string {
   if (value === null || value === undefined || value === "") return "";
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return format(date, pattern);
+  return format(date, pattern, { locale: locale === "en" ? enUS : idLocale });
 }
 
 /** Extract the last path segment from a content `_path` (used as the slug). */

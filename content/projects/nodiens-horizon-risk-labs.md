@@ -1,8 +1,8 @@
 ---
 title: "Nodiens: Production Platform (Horizon Risk Labs)"
-description: "Crypto intelligence app with a social and news feed, watchlist, predictions and a points and leaderboard system, built for production."
-role: "Full Stack Engineer (Contract)"
-period: "May 2026 – Dec 2026"
+description: "Aplikasi crypto intelligence dengan feed sosial dan berita, watchlist, prediksi, serta sistem poin dan leaderboard, dibangun untuk produksi."
+role: "Full Stack Engineer (Kontrak)"
+period: "Mei 2026 – Des 2026"
 tech: ["NuxtJS", "React Native", "TypeScript", "Kafka", "AWS Kinesis", "OpenAPI"]
 cover: nodiens-hrl/01.jpg
 links:
@@ -21,28 +21,28 @@ date: '2026-05-01T00:00:00.000Z'
 updatedAt: '2026-12-14T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-Horizon Risk Labs is building **Nodiens**, a platform that turns crypto social and news signals into a feed, a watchlist with sentiment and market intelligence indexes, and predictions. This is the **production** stage of the product that started as a prototype at Exponential Science Foundation: [Nodiens: Prototype](/projects/nodiens-exponential-science-foundation).
+Horizon Risk Labs sedang membangun **Nodiens**, platform yang mengubah sinyal sosial dan berita crypto menjadi feed, watchlist dengan indeks sentimen dan market intelligence, serta prediksi. Ini adalah tahap **produksi** dari produk yang berawal sebagai prototype di Exponential Science Foundation: [Nodiens: Prototype](/projects/nodiens-exponential-science-foundation).
 
-## What I did
+## Yang saya kerjakan
 
-- Designed and built RESTful APIs for web and mobile, documenting them with OpenAPI/YAML specs, RFCs and UML diagrams.
-- Delivered responsive, Figma-faithful UIs with NuxtJS (Vue.js) and React Native.
-- Set up real-time data pipelines with Apache Kafka and AWS Kinesis to handle millions of event requests for calculating user loyalty points.
-- Integrated third-party services: observability telemetry with SigNoz / Jaeger, and OTP verification through AWS SNS.
-- Ran peer code reviews and enforced best practices across the team.
-- Used AI-assisted workflows (Claude Code with agents and custom skills) to speed up delivery and keep coding standards consistent across repositories.
+- Merancang dan membangun RESTful API untuk web dan mobile, didokumentasikan dengan spesifikasi OpenAPI/YAML, RFC dan diagram UML.
+- Membangun UI responsif yang sesuai desain Figma dengan NuxtJS (Vue.js) dan React Native.
+- Membuat pipeline data real-time dengan Apache Kafka dan AWS Kinesis untuk menangani jutaan permintaan event dalam perhitungan poin loyalitas pengguna.
+- Mengintegrasikan layanan pihak ketiga: telemetri observability dengan SigNoz / Jaeger, dan verifikasi OTP melalui AWS SNS.
+- Melakukan code review antar rekan dan menerapkan best practice di seluruh tim.
+- Memakai alur kerja berbantuan AI (Claude Code dengan agent dan custom skill) untuk mempercepat pengiriman dan menjaga standar kode tetap konsisten di seluruh repositori.
 
-## Screenshots
+## Tangkapan layar
 
 ::div{.gallery}
-![Nodiens feed: social posts with bullish/bearish sentiment per coin](/ias/projects/nodiens-hrl/01.jpg)
-![Nodiens screenshot 2](/ias/projects/nodiens-hrl/02.jpg)
+![Feed Nodiens: postingan sosial dengan sentimen bullish/bearish per koin](/ias/projects/nodiens-hrl/01.jpg)
+![Tangkapan layar Nodiens 2](/ias/projects/nodiens-hrl/02.jpg)
 ![Nodiens watchlist with sentiment and market intelligence indexes](/ias/projects/nodiens-hrl/03.jpg)
-![Nodiens screenshot 4](/ias/projects/nodiens-hrl/04.jpg)
-![Nodiens screenshot 5](/ias/projects/nodiens-hrl/05.jpg)
+![Tangkapan layar Nodiens 4](/ias/projects/nodiens-hrl/04.jpg)
+![Tangkapan layar Nodiens 5](/ias/projects/nodiens-hrl/05.jpg)
 ![Nodiens campaign and overall leaderboards](/ias/projects/nodiens-hrl/06.jpg)
-![Nodiens screenshot 7](/ias/projects/nodiens-hrl/07.jpg)
-![Nodiens screenshot 8](/ias/projects/nodiens-hrl/08.jpg)
+![Tangkapan layar Nodiens 7](/ias/projects/nodiens-hrl/07.jpg)
+![Tangkapan layar Nodiens 8](/ias/projects/nodiens-hrl/08.jpg)
 ::

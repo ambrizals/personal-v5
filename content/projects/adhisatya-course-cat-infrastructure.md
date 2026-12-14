@@ -1,6 +1,6 @@
 ---
 title: "Adhisatya Course: CAT Infrastructure"
-description: "Local server infrastructure for Computerized Assessment Test (CAT) apps."
+description: "Infrastruktur server lokal untuk aplikasi Computerized Assessment Test (CAT)."
 role: "DevOps Engineer (Freelance)"
 period: "Jan 2023 – Apr 2023"
 tech: ["Docker", "Mikrotik", "Networking"]
@@ -10,10 +10,10 @@ date: '2023-01-01T00:00:00.000Z'
 updatedAt: '2023-04-30T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-Infrastructure work to run computer-based assessment tests on a local network.
+Pekerjaan infrastruktur untuk menjalankan tes berbasis komputer pada jaringan lokal.
 
-## What I did
+## Yang saya kerjakan
 
-- Designed the local server infrastructure using Mikrotik networking and dedicated servers running Docker, to establish the CAT applications.
+- Merancang infrastruktur server lokal menggunakan jaringan Mikrotik dan server dedicated yang menjalankan Docker untuk menjalankan aplikasi CAT.

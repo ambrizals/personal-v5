@@ -2,6 +2,7 @@
 const { query, fullPath } = useRoute()
 const { public: runtimeConfig } = useRuntimeConfig()
 const { replace } = useRouter()
+const { t, locale } = useI18n()
 
 const { data: articles } = await useAsyncData('blog-articles', () =>
   queryContent('/articles')
@@ -53,17 +54,15 @@ watchEffect(() => {
 })
 
 useSeoMeta({
-  title: 'Blog',
-  description: 
-  "Blog menarik yang ditulis dengan berbagai tema menarik seputar teknologi, pengalaman pribadi, serta tips - tips yang mungkin berguna",
-  ogDescription:
-  "Blog menarik yang ditulis dengan berbagai tema menarik seputar teknologi, pengalaman pribadi, serta tips - tips yang mungkin berguna",
+  title: t('blog.seoTitle'),
+  description: t('blog.seoDescription'),
+  ogDescription: t('blog.seoDescription'),
   ogUrl: runtimeConfig.appUrl + fullPath,
 })
 
 defineOgImageComponent('OgDefault', {
-  title: 'Blog',
-  description: 'Kumpulan - kumpulan artikel yang telah ditulis untuk membahas minat dan kesukaan penulis',
+  title: t('blog.seoTitle'),
+  description: t('blog.ogDescription'),
   siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
 
@@ -71,7 +70,8 @@ useHead({
   link: [
     {
       rel: "canonical",
-      href: runtimeConfig.appUrl + fullPath,
+      // The blog exists only in Indonesian, so /en/blog canonicalizes to /blog.
+      href: runtimeConfig.appUrl + fullPath.replace(/^\/en(?=\/|$)/, ''),
     },
   ],  
 })
@@ -82,20 +82,21 @@ useHead({
     <div class="w-full md:w-9/12">
       <SectionHeading command="ls ./blog" />
       <h1 class="sr-only">Blog</h1>
+      <BlogLangNotice class="mb-4" />
       <div id="search">
-        <UInput v-model="search" size="xl" icon="i-heroicons-magnifying-glass" placeholder="grep -i &quot;keyword judul&quot;..." />
+        <UInput v-model="search" size="xl" icon="i-heroicons-magnifying-glass" :placeholder="t('blog.searchPlaceholder')" />
       </div>
 
       <TerminalWindow v-if="filteredArticles.length === 0" title="bash — grep" class="my-4">
         <div class="font-mono text-sm leading-7">
           <div><span class="text-green-600 dark:text-green-400">$</span> grep -ri "{{ search }}" ./blog</div>
-          <div class="text-red-500">grep: no matches found</div>
+          <div class="text-red-500">{{ t('blog.noMatches') }}</div>
           <div class="text-gray-500 dark:text-gray-400 mt-2">
-            Artikel yang kamu cari tidak ada atau memang sudah habis. Coba gunakan keyword yang lain atau hapus pencarian.
+            {{ t('blog.noMatchesHint') }}
           </div>
           <div class="mt-4 flex flex-wrap gap-3 items-center">
             <button type="button" class="term-btn" @click="search = ''">
-              <UIcon name="i-heroicons-x-mark" dynamic /> Reset pencarian
+              <UIcon name="i-heroicons-x-mark" dynamic /> {{ t('blog.resetSearch') }}
             </button>
             <span><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></span>
           </div>
@@ -121,13 +122,13 @@ useHead({
         <SectionHeading command="cat ./links" />
         <div class="flex flex-col gap-2 pt-2">
           <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://gist.github.com/ambrizals">
-            My Github Snippet
+            {{ t('blog.sidebarSnippet') }}
           </UButton>
           <UButton block color="gray" variant="outline" icon="i-heroicons-link-solid" to="https://glints.com/id/profile/public/9031f1f5-ec3a-4902-a791-6ae38a7cd4f5">
-            My Glints Account
+            {{ t('blog.sidebarGlints') }}
           </UButton>
           <UButton block color="gray" variant="outline" icon="i-heroicons-envelope" to="mailto:pc@ambrizal.net">
-            Send Me An Email
+            {{ t('blog.sidebarEmail') }}
           </UButton>
         </div>
       </div>

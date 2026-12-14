@@ -1,8 +1,8 @@
 ---
 title: "Nodiens: Prototype (Exponential Science Foundation)"
-description: "The original Nodiens prototype: crypto sentiment, community and energy analytics, released as alpha and beta versions."
-role: "Full Stack Engineer (Contract)"
-period: "Aug 2023 – Apr 2026"
+description: "Prototype awal Nodiens: analitik sentimen, komunitas dan energi crypto, dirilis dalam versi alpha dan beta."
+role: "Full Stack Engineer (Kontrak)"
+period: "Agu 2023 – Apr 2026"
 tech: ["Bun", "Node.js", "TypeScript", "NuxtJS", "React Native", "DDD", "Supabase"]
 cover: nodiens-esf-alpha/05.jpg
 featured: true
@@ -11,34 +11,34 @@ date: '2023-08-01T00:00:00.000Z'
 updatedAt: '2026-04-30T00:00:00.000Z'
 published: true
 ---
-## Overview
+## Ringkasan
 
-Exponential Science Foundation created the first version of **Nodiens**, a Web3 analytics product with mood and trust indexes, community size and messages, and power-use charts per coin. It was the **prototype** stage; Horizon Risk Labs later took the same product to production: [Nodiens: Production Platform](/projects/nodiens-horizon-risk-labs).
+Exponential Science Foundation membuat versi pertama **Nodiens**, produk analitik Web3 dengan indeks mood dan trust, ukuran dan pesan komunitas, serta grafik penggunaan daya per koin. Ini adalah tahap **prototype**; Horizon Risk Labs kemudian membawa produk yang sama ke produksi: [Nodiens: Platform Produksi](/projects/nodiens-horizon-risk-labs).
 
-## What I did
+## Yang saya kerjakan
 
-- Architected backend services with Domain-Driven Design on Bun and Node.js, which reduced service coupling and sped up feature delivery.
-- Wrote RFCs and Technical Specification Documents (TSDs) to align engineering decisions with business goals.
-- Designed data models (UML and DBML) for complex Web3 data pipelines and helped the team deploy production platforms.
-- Built reusable UI components with atomic design and integrated APIs across web (NuxtJS) and mobile (React Native).
+- Merancang arsitektur layanan backend dengan Domain-Driven Design di atas Bun dan Node.js, yang mengurangi keterikatan antar layanan dan mempercepat pengiriman fitur.
+- Menulis RFC dan Technical Specification Document (TSD) untuk menyelaraskan keputusan teknis dengan tujuan bisnis.
+- Merancang model data (UML dan DBML) untuk pipeline data Web3 yang kompleks dan membantu tim men-deploy platform produksi.
+- Membangun komponen UI yang dapat dipakai ulang dengan atomic design dan mengintegrasikan API di web (NuxtJS) dan mobile (React Native).
 
-## Alpha version
+## Versi alpha
 
 ::div{.gallery}
-![Alpha: community chart page](/ias/projects/nodiens-esf-alpha/01.jpg)
-![Alpha: comparison chart page](/ias/projects/nodiens-esf-alpha/02.jpg)
-![Alpha: HLC chart page](/ias/projects/nodiens-esf-alpha/03.jpg)
-![Alpha: home](/ias/projects/nodiens-esf-alpha/04.jpg)
-![Alpha: coin overview with mood, trust and energy charts](/ias/projects/nodiens-esf-alpha/05.jpg)
-![Alpha: sign in with Supabase auth](/ias/projects/nodiens-esf-alpha/06.jpg)
-![Alpha: sign up with Supabase auth](/ias/projects/nodiens-esf-alpha/07.jpg)
+![Alpha: halaman grafik komunitas](/ias/projects/nodiens-esf-alpha/01.jpg)
+![Alpha: halaman grafik perbandingan](/ias/projects/nodiens-esf-alpha/02.jpg)
+![Alpha: halaman grafik HLC](/ias/projects/nodiens-esf-alpha/03.jpg)
+![Alpha: beranda](/ias/projects/nodiens-esf-alpha/04.jpg)
+![Alpha: ringkasan koin dengan grafik mood, trust dan energi](/ias/projects/nodiens-esf-alpha/05.jpg)
+![Alpha: masuk dengan Supabase auth](/ias/projects/nodiens-esf-alpha/06.jpg)
+![Alpha: daftar dengan Supabase auth](/ias/projects/nodiens-esf-alpha/07.jpg)
 ::
 
-## Beta version
+## Versi beta
 
 ::div{.gallery}
-![Beta: home](/ias/projects/nodiens-esf-beta/01.jpg)
-![Beta: overview page](/ias/projects/nodiens-esf-beta/02.jpg)
-![Beta: standalone chart](/ias/projects/nodiens-esf-beta/03.jpg)
-![Beta: standalone multiline chart](/ias/projects/nodiens-esf-beta/04.jpg)
+![Beta: beranda](/ias/projects/nodiens-esf-beta/01.jpg)
+![Beta: halaman ringkasan](/ias/projects/nodiens-esf-beta/02.jpg)
+![Beta: grafik mandiri](/ias/projects/nodiens-esf-beta/03.jpg)
+![Beta: grafik multiline mandiri](/ias/projects/nodiens-esf-beta/04.jpg)
 ::

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 /** Terminal-style section heading, e.g. `$ ls ./projects`, with an optional "view all" link. */
 defineProps<{
   command: string
@@ -17,7 +18,7 @@ defineProps<{
       :to="to"
       class="font-mono text-sm text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400"
     >
-      {{ linkLabel ?? 'view all' }} →
+      {{ linkLabel ?? t('home.allPosts') }} →
     </NuxtLink>
   </div>
 </template>

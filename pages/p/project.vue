@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const { public: runtimeConfig } = useRuntimeConfig()
 const { fullPath } = useRoute()
+const { t, locale } = useI18n()
 
-const { data } = await useAsyncData('projects-all', () =>
+const { data } = await useAsyncData(`projects-all-${locale.value}`, () =>
   queryContent('/projects')
-    .where({ published: true })
+    .where({ _locale: locale.value, published: true })
     .sort({ order: 1 })
     .only(['_path', 'title', 'description', 'cover', 'role', 'period', 'tech', 'repo', 'demo', 'links', 'featured', 'order'])
     .find()
@@ -26,18 +27,18 @@ const filtered = computed(() =>
     : projects.value
 )
 
-const description = 'Daftar project yang telah dan sedang dikerjakan.'
+const description = t('projects.description')
 
 useSeoMeta({
-  title: 'Project',
+  title: t('projects.seoTitle'),
   description,
-  ogTitle: 'Project',
+  ogTitle: t('projects.seoTitle'),
   ogDescription: description,
   ogUrl: runtimeConfig.appUrl + fullPath,
 })
 
 defineOgImageComponent('OgDefault', {
-  title: 'Project',
+  title: t('projects.seoTitle'),
   description,
   siteLogo: '/ias/assets/Logo_Apps_White.png',
 })
@@ -59,7 +60,7 @@ useHead({
         :class="activeTech === null ? 'border-green-500 text-green-600 dark:text-green-400' : 'border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300'"
         @click="activeTech = null"
       >
-        all
+        {{ t('projects.all') }}
       </button>
       <button
         v-for="t in allTech"
@@ -77,7 +78,7 @@ useHead({
       <ProjectCard v-for="p in filtered" :key="p._path" :project="p" />
     </div>
     <TerminalWindow v-else title="bash">
-      <div class="font-mono text-sm"><span class="text-green-600 dark:text-green-400">$</span> ls ./projects<br>ls: no projects found<span class="term-caret" /></div>
+      <div class="font-mono text-sm"><span class="text-green-600 dark:text-green-400">$</span> ls ./projects<br>{{ t('projects.empty') }}<span class="term-caret" /></div>
     </TerminalWindow>
   </div>
 </template>
