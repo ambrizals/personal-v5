@@ -3,8 +3,8 @@
 # One-time setup: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 #
 # Repository variables (Settings > Secrets and variables > Actions > Variables), all optional:
-#   NUXT_PUBLIC_APP_URL    public site URL, e.g. https://ambrizal.net when a custom domain is attached.
-#                          Defaults to https://<owner>.github.io. Baked into canonical URLs, hreflang and the sitemap.
+#   NUXT_PUBLIC_APP_URL    public site URL. Defaults to https://ambrizal.net (the production domain).
+#                          Baked into canonical URLs, hreflang, the sitemap and every image URL.
 #   NUXT_PUBLIC_ASSET_URL  base URL of the self-hosted assets (defaults to <APP_URL>/ias).
 #
 # The site uses root-absolute links, so it must be served from the root of a domain (a custom
@@ -27,8 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NUXT_PUBLIC_APP_URL: ${{ vars.NUXT_PUBLIC_APP_URL || format('https://{0}.github.io', github.repository_owner) }}
-  NUXT_PUBLIC_ASSET_URL: ${{ vars.NUXT_PUBLIC_ASSET_URL || format('{0}/ias', vars.NUXT_PUBLIC_APP_URL || format('https://{0}.github.io', github.repository_owner)) }}
+  NUXT_PUBLIC_APP_URL: ${{ vars.NUXT_PUBLIC_APP_URL || 'https://ambrizal.net' }}
+  NUXT_PUBLIC_ASSET_URL: ${{ vars.NUXT_PUBLIC_ASSET_URL || format('{0}/ias', vars.NUXT_PUBLIC_APP_URL || 'https://ambrizal.net') }}
   NUXT_TELEMETRY_DISABLED: "1"
 
 jobs:

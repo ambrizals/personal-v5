@@ -245,7 +245,7 @@ Optional repository variables (**Settings > Secrets and variables > Actions > Va
 
 | Variable | Purpose |
 |----------|---------|
-| `NUXT_PUBLIC_APP_URL` | Public site URL, e.g. `https://ambrizal.net` for a custom domain. Defaults to `https://<owner>.github.io`. Baked into canonical URLs, hreflang and the sitemap. |
+| `NUXT_PUBLIC_APP_URL` | Public site URL. Defaults to `https://ambrizal.net`. Baked into canonical URLs, hreflang, the sitemap and image URLs. |
 | `NUXT_PUBLIC_ASSET_URL` | Asset base URL; defaults to `<NUXT_PUBLIC_APP_URL>/ias`. |
 
 The site uses root-absolute links, so serve it from the root of a domain (a custom domain, or a repo named
