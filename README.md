@@ -227,6 +227,27 @@ The image runs nginx serving the prerendered `.output/public` directory.
 - hard 404s → `/404.html`
 - immutable caching for hashed assets
 
+### GitLab Pages
+
+`.gitlab-ci.yml` builds and publishes the site:
+
+- **Default branch:** the `pages` job runs `npm ci` + `npm run generate` and publishes the output.
+- **Merge requests:** the `build` job only checks that the site still generates.
+
+Pages needs a top-level `public/` folder, which this repo already uses for source assets, so the job
+moves `.output/public` into place inside the CI workspace only (nothing in the repo changes).
+The legacy redirects work through `public/_redirects`, which GitLab Pages supports.
+
+Set these in **Settings > CI/CD > Variables** (they override the defaults in the file):
+
+| Variable | Purpose |
+|----------|---------|
+| `NUXT_PUBLIC_APP_URL` | Public site URL, e.g. `https://ambrizal.net` for a custom domain. Defaults to the Pages URL. Baked into canonical URLs, hreflang and the sitemap. |
+| `NUXT_PUBLIC_ASSET_URL` | Asset base URL; defaults to `<NUXT_PUBLIC_APP_URL>/ias`. |
+
+The site uses root-absolute links, so serve it from the root of a domain (a custom domain or GitLab's
+unique domain), not from a sub-path like `https://user.gitlab.io/project/`.
+
 ### Any static host
 
 The whole of `.output/public` is portable. On Netlify / Cloudflare Pages the
