@@ -3,17 +3,17 @@ const props = defineProps<{ error: any }>();
 
 const statusCode = computed(() => props.error?.statusCode ?? 500);
 const isNotFound = computed(() => statusCode.value === 404);
-const statusMessage = computed(
-  () =>
-    props.error?.statusMessage ||
-    props.error?.message ||
-    (isNotFound.value ? "Halaman tidak ditemukan" : "Terjadi kesalahan")
+// A prerendered 404.html is served for any missing URL, so Nuxt's own "Page not found: /404.html" text would be misleading.
+const statusMessage = computed(() =>
+  isNotFound.value
+    ? "Halaman tidak ditemukan"
+    : props.error?.statusMessage || props.error?.message || "Terjadi kesalahan"
 );
 </script>
 
 <template>
-  <div class="min-h-screen bg-white dark:bg-gray-950 dark:text-gray-50 text-gray-800">
-    <div class="flex flex-col items-center justify-center min-h-screen px-4">
+  <NuxtLayout>
+    <div class="container flex flex-col items-center justify-center py-16 md:py-24">
       <TerminalWindow :title="`bash — ${statusCode}`" class="w-full max-w-xl">
         <div class="font-mono text-sm leading-7">
           <div><span class="text-green-600 dark:text-green-400">$</span> open {{ isNotFound ? 'halaman-ini' : 'page' }}</div>
@@ -29,10 +29,14 @@ const statusMessage = computed(
           <div class="mt-3"><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></div>
         </div>
       </TerminalWindow>
-      <div class="flex gap-2 mt-6">
-        <UButton to="/" color="primary" icon="i-heroicons-home">Kembali ke Beranda</UButton>
-        <UButton variant="outline" color="gray" icon="i-heroicons-arrow-path" @click="clearError()">Muat Ulang</UButton>
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        <button type="button" class="term-btn" @click="clearError({ redirect: '/' })">
+          <UIcon name="i-heroicons-home" dynamic /> Kembali ke Beranda
+        </button>
+        <button type="button" class="term-btn" @click="clearError({ redirect: '/blog' })">
+          <UIcon name="i-heroicons-document-text" dynamic /> Lihat Blog
+        </button>
       </div>
     </div>
-  </div>
+  </NuxtLayout>
 </template>

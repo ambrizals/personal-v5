@@ -86,12 +86,21 @@ useHead({
         <UInput v-model="search" size="xl" icon="i-heroicons-magnifying-glass" placeholder="grep -i &quot;keyword judul&quot;..." />
       </div>
 
-      <div v-if="filteredArticles.length === 0" class="bg-gray-200 border-gray-400 dark:bg-gray-800 dark:border-gray-600 border p-4 rounded-md my-4">
-        <div class="text-center">
-          <UIcon name="i-heroicons-exclamation-triangle" class="text-[120px] my-12 text-red-500" />
+      <TerminalWindow v-if="filteredArticles.length === 0" title="bash — grep" class="my-4">
+        <div class="font-mono text-sm leading-7">
+          <div><span class="text-green-600 dark:text-green-400">$</span> grep -ri "{{ search }}" ./blog</div>
+          <div class="text-red-500">grep: no matches found</div>
+          <div class="text-gray-500 dark:text-gray-400 mt-2">
+            Artikel yang kamu cari tidak ada atau memang sudah habis. Coba gunakan keyword yang lain atau hapus pencarian.
+          </div>
+          <div class="mt-4 flex flex-wrap gap-3 items-center">
+            <button type="button" class="term-btn" @click="search = ''">
+              <UIcon name="i-heroicons-x-mark" dynamic /> Reset pencarian
+            </button>
+            <span><span class="text-green-600 dark:text-green-400">$</span> <span class="term-caret" /></span>
+          </div>
         </div>
-        <div class="text-center text-lg">Artikel yang anda cari tidak ada atau tidak ketemu atau memang sudah habis, coba melakukan pencarian menggunakan keyword yang lain atau kembali ke halaman sebelumnya</div>
-      </div>
+      </TerminalWindow>
       <BlogCard v-for="blog in paginatedArticles" :key="blog._path" :blog="blog" class="my-4" />
 
       <div v-if="totalPages > 1" class="flex justify-center">
