@@ -24,25 +24,29 @@ export const HEADER_SOCIAL_MENUS = [
 export const HEADER_WEB_MENUS = [
   {
     name: "Home",
+    key: "home",
     icon: "i-heroicons-home",
     to: "/",
   },
   {
     name: "Blog",
+    key: "blog",
     icon: "i-heroicons-document-text",
     to: "/blog",
   },
   {
     name: "Project",
+    key: "project",
     icon: "i-heroicons-cog-8-tooth",
     to: "/p/project",
   },
   {
     name: "About",
+    key: "about",
     icon: "i-heroicons-user-circle",
     to: "/p/about",
   },
 ];
 
 export const MY_RESUME_LINK =
-  "https://drive.google.com/file/d/1Hb9wQwO_XIICe4PRN7hP_cHayaDrHq-U/view";
+  "https://drive.google.com/file/d/1yB3qgUDJev2IzxWUUlhkEySIUlRzqWVX/view?usp=drive_link";

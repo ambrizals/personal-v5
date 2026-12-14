@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import LinkListItem from "~/components/molecule/LinkListItem.vue";
 import { HEADER_SOCIAL_MENUS, HEADER_WEB_MENUS } from "~/constant/header";
-const router = useRouter();
 const colorMode = useColorMode();
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+// <html lang>, hreflang alternates and canonical for the active locale.
+const i18nHead = useLocaleHead({ addSeoAttributes: true, addDirAttribute: true });
 
 const isDark = computed({
   get() {
@@ -30,160 +32,129 @@ onUnmounted(() => {
   window.removeEventListener("resize", resizeEvent);
 });
 
-function openLink(to: string, target?: string) {
-  menuResponsive.value = false;
-  if (to.includes("http")) {
-    window.open(to, target ?? "_blank");
-  } else {
-    router.replace(to);
-  }
-}
-
 useHead({
   titleTemplate: (title) => title ? `${title} - Ambrizal Personal Site` : 'Ambrizal Personal Site',
-  htmlAttrs: {
-    lang: 'id'
-  }
+  htmlAttrs: computed(() => ({ ...i18nHead.value.htmlAttrs, lang: locale.value === 'id' ? 'id' : 'en' })),
+  // Pages set their own canonical (blog pages point /en/blog/* at the Indonesian URL).
+  link: computed(() => (i18nHead.value.link ?? []).filter((l: any) => l.rel !== 'canonical')),
+  meta: computed(() => i18nHead.value.meta ?? []),
 })
 </script>
 
 <template>
   <div>
     <NuxtLoadingIndicator />
-    <div
-      class="flex md:hidden h-14 w-full items-center border-b dark:border-gray-600 border-gray-300 px-4 justify-between sticky top-0 dark:bg-gray-900 bg-gray-50 z-50"
-    >
-      <NuxtLink to="/">
-        <LazyColorScheme>
-          <img v-if="isDark" src="~/assets/image/logo-night.png" alt="logo" title="Logo Saya" />
-          <img v-else src="~/assets/image/logo-light.png" alt="logo" title="Logo Saya" />        
-        </LazyColorScheme>        
-      </NuxtLink>
-      <div class="flex justify-center items-center gap-2">
-        <UButton
-          :icon="
-            isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'
-          "
-          color="gray"
-          variant="outline"
-          aria-label="Theme"
-          @click="isDark = !isDark"
-        />
-        <UButton
-          variant="outline"
-          color="gray"
-          :icon="
-            menuResponsive
-              ? 'i-heroicons-x-mark-20-solid'
-              : 'i-heroicons-bars-3'
-          "
-          class="text-lg"
-          @click="toggleMenuResponsive()"
-        />
-      </div>
-    </div>
-
-    <div class="flex min-h-screen">
-      <div
-        class="hidden md:flex flex-1 flex-col dark:bg-gray-900 bg-gray-50 px-4 py-2 gap-2 border-r border-gray-300 dark:border-gray-600"
-      >
-        <div class="sticky top-4 flex flex-col gap-2">
-          <div class="flex justify-between items-center">
-            <NuxtLink to="/">
-              <LazyColorScheme>
-                <img v-if="isDark" src="~/assets/image/logo-night.png" alt="logo" title="Logo Saya" />
-                <img v-else src="~/assets/image/logo-light.png" alt="logo" title="Logo Saya" />
-              </LazyColorScheme>              
-            </NuxtLink>
-          <UButton
-            :icon="
-              isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'
-            "
-            color="gray"
-            aria-label="Theme"
-            @click="isDark = !isDark"
-          />
-        </div>
-        <UDivider />
-        <LinkListItem
-          v-for="menu in HEADER_WEB_MENUS"
-          :key="menu.name"
-          class="flex items-center gap-2"
-          :label="menu.name"
-          :icon="menu.icon"
-          :link="menu.to"
-        />
-
-        <UDivider />
-        <div class="font-bold">Social Media</div>
-        <LinkListItem
-          v-for="menu in HEADER_SOCIAL_MENUS"
-          :key="menu.name"
-          class="flex items-center gap-2"
-          :label="menu.name"
-          :icon="menu.icon"
-          :link="menu.link"
-        />
-        </div>
-      </div>
-      <div class="w-full md:w-9/12 lg:w-10/12 bg-white dark:bg-black dark:text-gray-50 text-gray-800">
-        <slot />
-      </div>
-    </div>
-
-    <USlideover v-model="menuResponsive" side="left">
-      <div
-        class="p-4 flex-1 flex flex-col gap-4"
-        @click="menuResponsive != menuResponsive"
-      >
-        <div class="flex justify-between items-center">
-          <div class="bg-gray-100 rounded-full w-10 h-10"></div>
-          <div class="flex gap-2">
+    <header class="sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur">
+      <div class="container flex py-3 justify-between items-center font-mono text-sm">
+        <NuxtLink :to="localePath('/')" class="text-base font-semibold" aria-label="Ambrizal">
+          <span class="text-green-600 dark:text-green-400">~/</span>ambrizal<span class="term-caret" aria-hidden="true" />
+        </NuxtLink>
+        <nav class="hidden md:flex gap-6 items-center">
+          <NuxtLink
+            v-for="menu in HEADER_WEB_MENUS"
+            :to="localePath(menu.to)"
+            :key="menu.name"
+            class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            exact-active-class="!text-green-600 dark:!text-green-400"
+          >
+            <span class="opacity-60">&gt;</span> {{ t(`nav.${menu.key}`) }}
+          </NuxtLink>
+        </nav>
+        <div class="flex gap-3 items-center">
+          <LangSwitcher class="hidden md:inline-flex" />
+          <LazyColorScheme>
             <UButton
-              :icon="
-                isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'
-              "
               color="gray"
-              variant="outline"
-              aria-label="Theme"
+              variant="ghost"
+              :aria-label="isDark ? t('menu.themeLight') : t('menu.themeDark')"
+              :icon="isDark ? 'i-heroicons-sun-20-solid' : 'i-heroicons-moon-20-solid'"
               @click="isDark = !isDark"
             />
-            <UButton
-              variant="outline"
-              color="gray"
-              :icon="
-                menuResponsive
-                  ? 'i-heroicons-x-mark-20-solid'
-                  : 'i-heroicons-bars-3'
-              "
-              class="text-lg"
-              @click="toggleMenuResponsive()"
-            />
-          </div>
+          </LazyColorScheme>
+          <UButton
+            color="gray"
+            variant="ghost"
+                        :aria-label="t('menu.open')"
+            :icon="menuResponsive ? 'i-heroicons-x-mark-20-solid' : 'i-heroicons-bars-3'"
+            class="text-lg md:hidden"
+            @click="toggleMenuResponsive()"
+          />
         </div>
-        <UDivider />
-        <LinkListItem
-          v-for="menu in HEADER_WEB_MENUS"
-          :key="menu.name"
-          class="flex items-center gap-2"
-          :label="menu.name"
-          :icon="menu.icon"
-          :link="menu.to"
-          :middleware="() => toggleMenuResponsive()"
-        />
-
-        <UDivider />
-        <div class="font-bold">Social Media</div>
-        <LinkListItem
-          v-for="menu in HEADER_SOCIAL_MENUS"
-          :key="menu.name"
-          class="flex items-center gap-2"
-          :label="menu.name"
-          :icon="menu.icon"
-          :link="menu.link"
-          :middleware="() => toggleMenuResponsive()"
-        />
       </div>
-    </USlideover>     
+    </header>
+
+    <div class="bg-white dark:bg-gray-950 dark:text-gray-50 text-gray-800 min-h-[70vh]">
+      <slot />
+    </div>
+    <SiteFooter />
+
+    <USlideover
+      v-model="menuResponsive"
+      side="left"
+      :ui="{ width: 'max-w-xs', background: 'bg-white dark:bg-gray-950', ring: 'ring-1 ring-gray-200 dark:ring-gray-800' }"
+    >
+      <div class="flex-1 flex flex-col font-mono text-sm">
+        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200 dark:border-gray-800">
+          <span class="text-base font-semibold"><span class="text-green-600 dark:text-green-400">~/</span>ambrizal</span>
+          <UButton
+            color="gray"
+            variant="ghost"
+            :aria-label="t('menu.close')"
+            icon="i-heroicons-x-mark-20-solid"
+            @click="menuResponsive = false"
+          />
+        </div>
+
+        <nav class="flex flex-col p-2" :aria-label="t('menu.open')">
+          <div class="px-3 pt-2 pb-1 text-xs text-gray-500 dark:text-gray-400">{{ t('menu.list') }}</div>
+          <NuxtLink
+            v-for="menu in HEADER_WEB_MENUS"
+            :key="menu.name"
+            :to="localePath(menu.to)"
+            class="flex items-center gap-3 px-3 py-2.5 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900"
+            exact-active-class="!bg-gray-100 dark:!bg-gray-900 !text-green-600 dark:!text-green-400"
+            @click="menuResponsive = false"
+          >
+            <span class="opacity-60">&gt;</span>
+            <UIcon :name="menu.icon" class="text-lg" dynamic />
+            {{ t(`nav.${menu.key}`) }}
+          </NuxtLink>
+        </nav>
+
+        <nav class="flex flex-col p-2 border-t border-gray-200 dark:border-gray-800" aria-label="Social media">
+          <div class="px-3 pt-2 pb-1 text-xs text-gray-500 dark:text-gray-400">{{ t('menu.social') }}</div>
+          <a
+            v-for="menu in HEADER_SOCIAL_MENUS"
+            :key="menu.name"
+            :href="menu.link"
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-3 px-3 py-2.5 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900"
+            @click="menuResponsive = false"
+          >
+            <span class="opacity-60">↗</span>
+            <UIcon :name="menu.icon" class="text-lg" dynamic />
+            {{ menu.name.toLowerCase() }}
+          </a>
+        </nav>
+
+        <div class="mt-auto p-4 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+          <span>{{ t('menu.theme') }}: {{ isDark ? 'dark' : 'light' }}</span>
+          <UButton
+            color="gray"
+            variant="outline"
+            size="xs"
+            :icon="isDark ? 'i-heroicons-sun-20-solid' : 'i-heroicons-moon-20-solid'"
+            @click="isDark = !isDark"
+          >
+            {{ t('menu.toggle') }}
+          </UButton>
+        </div>
+        <div class="px-4 py-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+          <span>{{ t('menu.language') }}</span>
+          <LangSwitcher />
+        </div>
+      </div>
+    </USlideover>
   </div>
 </template>
