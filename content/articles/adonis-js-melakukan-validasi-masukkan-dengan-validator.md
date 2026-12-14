@@ -29,7 +29,7 @@ Pada adonis pemasangan validator dapat di lakukan dengan dua cara yaitu dengan m
 
 Jenis penggunaan validator ini biasanya hanya digunakan pada satu controller atau hanya dipakai pada satu method dari file controller, karena seluruh kondisi validator terdapat pada controller saya sendiri tidak menyarankan menggunakan cara ini terkecuali jika validator tersebut tidak digunakan pada method lain atau controller lain. Adapun contoh penggunaannya adalah sebagai berikut :
 
-````````````
+````````````dart
 const { validate } = use('Validator')
 
 class UserController {
@@ -67,7 +67,7 @@ adonis make:validator [nama_validator]
 
 Setelah perintah pada adonis cli di lakukan dan berhasil di eksekusi maka kurang lebih kamu akan membuat sebuah validator dengan menggunakan format berikut :
 
-````````````
+````````````javascript
 "use strict";
 
 class AuthSignUp {
@@ -94,7 +94,7 @@ module.exports = AuthSignUp;
 
 Setelah file validator telah siap digunakan anda hanya perlu menambahkan method validator pada route yang di inginkan.
 
-````````````
+````````````dart
   Route.post("signup", "AuthController.createUser")
     .as("auth.createUser")
     .middleware(["guest"])
@@ -124,7 +124,7 @@ Dalam beberapa kasus seperti pendaftaran akun sebuah aplikasi, tentunya validato
 
 Saya akan membuat sebuah method pada controller untuk membuat form pendaftaran akun pada aplikasi Question and Answer yang terdapat pada [repositori saya](https://github.com/ambrizals/qa_adonis), untuk prosesnya atau kode yang ditulis bisa kamu lihat dibawah ini :
 
-````````````
+````````````dart
   // Menampilkan Form Pendaftaran
   async signUp({ view }) {
     return view.render("auth.signup");
@@ -153,7 +153,7 @@ Saya akan membuat sebuah method pada controller untuk membuat form pendaftaran a
 
 Karena saya menggunakan validator pada route, maka saya perlu membuat validator dengan menggunakan adonis cli dan mendefinisikan aturan yang divalidasi, pesan kesalahan yang muncul dan apakah semua aturan divalidasi.
 
-````````````
+````````````javascript
 "use strict";
 
 class AuthSignUp {
@@ -195,7 +195,7 @@ module.exports = AuthSignUp;
 
 File validator telah siap, saatnya saya untuk memilih route mana yang ingin di pasangkan validator. pada file ````````start\routes.js````````
 
-````````````
+````````````dart
   Route.post("signup", "AuthController.createUser")
     .as("auth.createUser")
     .middleware(["guest"])
@@ -204,7 +204,7 @@ File validator telah siap, saatnya saya untuk memilih route mana yang ingin di p
 
 Supaya kamu tidak bingung, saya akan melampirkan file view yang digunakan untuk menampilkan halaman pendaftaran.
 
-````````````
+````````````typescript
 @layout('layouts.default')
 @section('title')
   <title>Pendaftaran Akun</title>

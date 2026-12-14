@@ -40,7 +40,7 @@ Karena perubahannya major maka adonis js menyediakan toolkit yang bisa kalian gu
 ### Periksa Kode Yang Tidak Compatible Dengan ESM
 Karena pada versi 6 nanti kalian hanya akan menggunakan ESM, maka cek kembali perintah baris kode yang kalian gunakan saat mendevelop aplikasi semisal contohnya seperti berikut.
 
-```auth.ts
+```ts [auth.ts]
 import Route from '@ioc:Adonis/Core/Route'
 
 Route.group(() => {
@@ -50,7 +50,7 @@ Route.group(() => {
 
 Satu hal yang perlu kalian ketahui `require` tidak dapat digunakan pada ESM sehingga kalian perlu menggantinya dengan `import`, meskipun begitu kalian juga tidak bisa langsung menggantinya sehingga pada kasus seperti ini kalian harus bisa beradaptasi dengan gaya ESM.
 
-```auth.ts
+```ts [auth.ts]
 import router from '@adonisjs/core/services/router'
 
 router
@@ -59,7 +59,7 @@ router
   })
   .prefix('v1/auth')
 ```
-```routes.ts
+```ts [routes.ts]
 import('#routers/auth')
 ```
 > Contoh diatas merupakan cara melakukan deklarasi routing pada Adonis JS diluar file routes.ts, sehingga kode deklarasi routing tidak terdaftar di satu tempat.

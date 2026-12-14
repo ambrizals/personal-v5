@@ -58,6 +58,11 @@ export default defineNuxtConfig({
         default: "github-light",
         dark: "github-dark",
       },
+      // Languages used by the articles that Nuxt Content does not load by default.
+      langs: [
+        "json", "js", "ts", "html", "css", "vue", "shell", "bash", "md", "mdc",
+        "yaml", "xml", "sql", "dart", "kotlin", "php", "ini", "nginx", "dockerfile",
+      ],
     },
   },
 

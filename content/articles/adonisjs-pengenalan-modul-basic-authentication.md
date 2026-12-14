@@ -62,7 +62,7 @@ File - file yang terdapat pada direktori ````App/Models```` merupakan file yang 
 
 Setelah anda memahami kedua hal tersebut maka lakukan konfigurasi pada file environment yang ada pada root project adonis anda, file ini bernama ````.env```` dan contoh penggunaan file environment terletak pada file bernama ````.env.example````
 
-````````````
+````````````ini
 HOST=127.0.0.1
 PORT=3333
 NODE_ENV=development
@@ -103,7 +103,7 @@ AdonisJS tidak memasukkan database driver secara default sehingga anda perlu men
 
 Untuk memastikan apakah database dapat berjalan pada adonis, maka anda perlu membuat seeder untuk mencoba memasukkan sebuah data ke dalam tabel pada basis data yang anda buat. Sebelum membuat seeder pastikan lakukan migration terlebih dahulu dan membuat file seeder menggunakan adonis-cli.
 
-````````````
+````````````dart
 // Menjalankan migrasi untuk membuat tabel pada basis data
 adonis migration:run
 
@@ -115,7 +115,7 @@ adonis make:seed UserSeeder
 
 Untuk menjalankan seeder saya akan menggunakan Hash untuk mengenskripsi password, database sebagai query builder dan moment untuk memasukkan tanggal pada tabel ````created_at```` dan ````updated_at````
 
-````````````
+````````````dart
 const Factory = use("Factory");
 const Hash = use("Hash");
 const Database = use("Database");
@@ -156,7 +156,7 @@ Untuk membuat file controller anda dapat menggunakan perintah ````adonis make:co
 
 Langkah pertama kita akan membuat sebuah method bernama loginForm untuk menampilkan halaman login, pada tahap ini kita hanya membutuhkan sebuah fungsi bernama ````view```` untuk merender atau menampilkan halaman login.
 
-````````````
+````````````javascript
 async loginForm({ view }) {
     return view.render("auth.login");
 }
@@ -166,7 +166,7 @@ async loginForm({ view }) {
 
 Langkah kedua kita akan membuat sebuah method bernama login untuk memproses request yang dikirimkan oleh pengguna untuk melakukan login pada web. Pada tahap ini kita akan membutuhkan sebuah fungsi ````request```` untuk mendapatkan value request yang dikirim pengguna, fungsi ````auth```` untuk menjalankan proses otentikasi dan fungsi ````response```` untuk mengirimkan respon ke pengguna.
 
-````````````
+````````````dart
 async login({ request, auth, response }) {
     const { username, password } = request.all();
     await auth.attempt(username, password);
@@ -184,7 +184,7 @@ Adapun penjelasan dari baris tersebut yaitu :
 
 Langkah ketiga kita akan membuat sebuah method bernama account untuk menampilkan halaman pengguna, pada tahap ini kita hanya membutuhkan fungsi ````view```` untuk menampilkan halaman tersebut.
 
-````````````
+````````````javascript
 async account({ view }) {
     return view.render("auth.account");
 }
@@ -194,7 +194,7 @@ async account({ view }) {
 
 Langkah terakhir kita akan membuat sebuah method bernama logout untuk menghapus sesi yang tersimpan pada web, pada tahap ini kita akan membutuhkan fungsi ````auth```` dan ````response````.
 
-````````````
+````````````dart
 async logout({ auth, response }) {
     await auth.logout();
     return response.route("auth.loginForm");
@@ -209,7 +209,7 @@ Pada proses ini controller akan menghapus sesi login yang dibuat oleh pengguna d
 
 Setelah controller telah selesai dibuat, selanjutnya kita perlu membuat sebuah middleware yang berguna untuk membatasi pengguna dalam mengakses sebuah halaman. Biasanya middleware dibuat untuk memberikan batasan agar pengguna yang belum melakukan login tidak dapat mengakses halaman pengaturan maupun profilenya. Cara membuat middleware dengan menggunakan addonis cli hanyalah memanggil perintah ````adonis make:middleware Auth```` untuk membuat file bernama ````Auth.js```` pada direktori ````App/Middleware````, pada middleware kita akan menggunakan fungsi ````auth```` untuk mengecek sesi pengguna.
 
-````````````
+````````````javascript
 class Auth {
   /**
    * @param {object} ctx
@@ -237,7 +237,7 @@ Pada tahap ini kita akan membuat sebuah route yang berguna untuk membuat alamat 
 
 Anda dapat membuat route pada ````routes.js```` pada direktori ````start````
 
-````````````
+````````````dart
 "use strict";
 
 /*
@@ -282,7 +282,7 @@ Pada materi ini terdapat dua method pada controller yang melakukan render halama
 
 View ini berfungsi untuk membuat sebuah form berisikan input username dan password, adapun code yang saya gunakan untuk membuat sebuah tampilan view login.edge adalah sebagai berikut :
 
-````````````
+````````````xml
 <form action="{{ route('auth.login') }}" method="post">
   {{ csrfField() }}
   <div>
@@ -301,7 +301,7 @@ View ini berfungsi untuk membuat sebuah form berisikan input username dan passwo
 
 View ini berfungsi untuk menampilkan halaman account yang berisikan tulisan anda berhasil login dan satu form dengan tombol keluar sekarang sebagai fungsi untuk melakukan logout, adapun code yang saya gunakan untuk membuat tampilan tersebut yaitu :
 
-````````````
+````````````xml
 <p>Anda berhasil login, ingin keluar ?</p>
 
 <form action="{{ route('auth.logout') }}" method="post">

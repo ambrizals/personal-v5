@@ -63,7 +63,7 @@ Sebelum menulis kode pastikan artikel yang dibuat telah siap ini terkhusus pada 
 Setelah artikel anda siap, buka template tampilan artikel blog anda dan pastikan buat sebuah attribut ID atau Class pada untuk menunjukkan bahwa ini adalah konten dari artikel anda.
 
 Sebagai contoh jika sebelumnya seperti ini :
-````````````
+````````````xml
 <div class="post-inner <?php echo is_page_template( 'templates/template-full-width.php' ) ? '' : 'thin'; ?> ">
 
     <div class="entry-content">
@@ -83,7 +83,7 @@ Sebagai contoh jika sebelumnya seperti ini :
 
 Setelah saya tambah attribut ID dengan value kontenArticle maka hasil coddingan saya akan seperti ini :
 
-````````````
+````````````xml
 <div class="post-inner <?php echo is_page_template( 'templates/template-full-width.php' ) ? '' : 'thin'; ?> ">
 
     <div class="entry-content" id="kontenArticle">
@@ -100,7 +100,7 @@ Setelah saya tambah attribut ID dengan value kontenArticle maka hasil coddingan 
 ### Melakukan Seleksi
 Setelah konten ditampilkan selanjutnya kita perlu membuat sebuah perintah javascript untuk menyeleksi elemen heading, disini saya akan membutuhkan target attribut sebelumnya untuk melakukan seleksi tersebut adapun kodenya adalah sebagai berikut :
 
-````````````
+````````````dart
 // Mengambil sebuah elemen berdasarkan id
 const konten = document.getElementById("kontenArticle");
 
@@ -118,7 +118,7 @@ body.forEach(element => {
 ````````````
 Pada kode sebelumnya saya memanggil sebuah function bernama str_slug, mungkin beberapa orang akan mendapati error seperti fungsi str_slug tidak tersedia. Maka sebelum anda bingung saya akan berikan fungsi tersebut dan letakkan sebelum kode - kode yang buat.
 
-````````````
+````````````dart
 function str_slug(str) {
   return str
     .toString()
@@ -134,7 +134,7 @@ function str_slug(str) {
 ### Menjalankan Tocbot
 Setelah anda menyelesaikan langkah sebelumnya, waktunya anda menjalankan library tocbot. Adapun contoh yang bisa ditiru adalah sebagai berikut :
 
-````````````
+````````````php
 tocbot.init({
   // Where to render the table of contents.
   tocSelector: "#toctoc",

@@ -19,7 +19,7 @@ Cara Pertama
 
 Cari file functions.php atau custom-functions.php (tergantung dari template yang digunakan) lalu masukan code ini pada bagian manapun.
 
-````````````
+````````````javascript
 if (!function\_exists('df\_disable\_admin\_bar')) {
     function df\_disable\_admin\_bar() {        
         // for the admin page

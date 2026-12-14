@@ -44,7 +44,7 @@ Dalam menggunakan docker anda akan membutuhkan yang namanya image dan container,
 ### Membuat Image dengan Dockerfile
 Pada tahap ini saya menggunakan adonis yang merupakan project nodejs untuk membuat artikel ini, pada direktori root project adonis saya menambahkan file bernama Dockerfile untuk membuat image adonis.
 
-````````````
+````````````dockerfile
 FROM node:12
 
 WORKDIR /usr/src/app/adonis-docker
@@ -74,7 +74,7 @@ Pada tahap ini anda akan membuat container yang digunakan untuk mengeksekusi ima
 Penggunaan docker-compose bisa bervariasi, anda dapat menggunakan docker-compose pada direktori root project atau menempatkan project yang anda buat pada direktori sedangkan root project digunakan untuk melakukan konfigurasi docker. Hal ini sah - sah saja digunakan tergantung bagaimana kenyamanan pengguna, pada kasus ini saya membuat root directory project sebagai tempat melakukan konfigurasi docker dan sub direktori digunakan untuk menyimpan project adonis dan pengaturan web server.
 
 Untuk menggunakan docker-compose anda perlu membuat file ````docker-compose.yml```` pada direktori root project.
-````````````
+````````````yaml
 version: "3.8"
 
 services:

@@ -89,7 +89,7 @@ NuxtJS 3 hadir dengan Nitro Server sehingga kita bisa mengimplementasikan API Se
 > [Nuxt JS 2 Template With Express JS](https://github.com/nuxt-community/express-template)
 
 Pada direktori server pun kita memiliki struktur direktori untuk menempatkan middleware dan utils.
-```
+```sql
 -| server/
 ---| api/
 -----| hello.ts      # /api/hello
@@ -113,7 +113,7 @@ Untuk dokumentasi terkait routes, pembuatan API dan middleware kalian bisa melih
 #### Kelebihan & Kekurangan Nitro Server
 Meskipun NuxtJS telah include langsung dengan Nitro untuk membuat API server, penggunaan nitro untuk membuat API dengan skala besar mungkin harus dipertimbangkan. Hal ini dipertimbangkan karena untuk menghandle request pada eventHandler terlalu sederhana, sehingga kita terkadang perlu menggunakan utility tambahan dari h3 dan justru membuat coddingan sedikit tidak rapi.
 
-```api.ts
+```ts [api.ts]
 export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig();
   const body = await readFormData(event);
@@ -170,7 +170,7 @@ yarn add @trpc/server @trpc/client trpc-nuxt zod
 ```
 
 Setelah depedency selesai ditambahkan ke project kalian, maka selanjutnya kalian hanya butuh untuk melakukan konfigurasi pada **nuxt.config.ts**.
-```nuxt.config.ts
+```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   build: {
     transpile: ['trpc-nuxt']
@@ -193,7 +193,7 @@ Pada tRPC client kita akan dikenalkan pada dua client untuk HTTP call dengan pen
 #### HTTP Link Client
 Pada HTTP Link Client tidak memiliki perbedaan pada fungsi **fetch**, kalian dapat menggunakan client ini untuk melakukan request secara tunggal ke server.
 
-```
+```dart
 import { createTRPCNuxtClient, httpLink } from 'trpc-nuxt/client'
 import type { AppRouter } from '~/server/trpc/routers'
 
@@ -216,7 +216,7 @@ const { data, status } = await $client.somebig.something.useQuery()
 #### HTTP Batch Link Client
 Pada HTTP Batck Link client merupakan client yang dapat melalukan dua atau lebih request dalam satu waktu, hal ini dapat dilakukan karena tRPC akan menggabungkan API call mana saja yang dibutuhkan dan akan ditransform kedalam satu promises.
 
-```
+```dart
 import { createTRPCNuxtClient, httpBatchLink } from 'trpc-nuxt/client'
 import type { AppRouter } from '~/server/trpc/routers'
 
@@ -256,7 +256,7 @@ Failed to parse URL from /api/trpc/blog.article?input=%7B%22page%22%3A1%2C%22per
 
 ```
 Hal ini maklum terjadi karena javascript membutuhkan absolute path URL untuk melakukan hit API ke tRPC sedangkan client hanya mengirimkan relative path, dengan begini kalian perlu mendefine absolute URL pada plugin client tRPC sehingga error seperti ini tidak terjadi.
-```client.ts
+```ts [client.ts]
 import { httpLink } from "@trpc/client";
 import { createTRPCNuxtClient, httpBatchLink } from "trpc-nuxt/client";
 import type { AppRouter } from "~/server/trpc/routers";
@@ -307,7 +307,7 @@ Nuxt dengan tRPC merupakan duet fullstack yang bagus bagi beberapa orang yang in
 
 Kekurangannya jelas hanya satu yaitu kurangnya fitur - fitur magic seperti pagination, serializer dan fitur - fitur yang biasanya ditawarkan oleh ORM lainnya. Drizzle ORM cenderung lebih ke Query Builder, ya hanya saja ini versi paling sederhananya.
 
-```connection.ts
+```ts [connection.ts]
 export const db = drizzle(connection, {
   schema,
   mode: "default",

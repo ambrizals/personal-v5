@@ -37,7 +37,7 @@ Dalam melakukan pengujian otomatis dengan adonisjs, terdapat dua jenis pengujian
 #### Unit Test
 Unit test merupakan pengujian yang dilakukan untuk menguji sebagian kode - kode yang ingin di implementasikan, adapun contohnya adalah sebagai berikut :
 
-````````````
+````````````dart
 const { test } = use('Test/Suite')('Example unit test')
 const UserValidator = use('App/Services/UserValidator')
 
@@ -59,7 +59,7 @@ test('validate user details', async ({ assert }) => {
 #### Functional Test
 Functional test merupakan pengujian yang dilakukan sama seperti kita menguji aplikasi seperti saat anda menggunakan pengujian tradisional seperti contoh sebelumnya, adapun contoh penggunaannya adalah sebagai berikut :
 
-````````````
+````````````dart
 const { test, trait } = use('Test/Suite')('Example functional test')
 trait('Test/Browser')
 
@@ -83,7 +83,7 @@ Automated browser test merupakan pengujian yang dilakukan dengan melakukan simul
 ### Source yang diuji
 Dalam pengujian ini saya akan melampirkan logic controller pada file [AuthController.js](https://github.com/ambrizals/qa_adonis/blob/81cc37df51c321449b72976ae7c90db89c0a9145/app/Controllers/Http/AuthController.js) untuk menguji apakah method login dapat berfungsi dengan baik dan menguji pesan kesalahan yang diharapkan setelah kita mengisi username yang salah atau password yang tidak sesuai.
 
-````````````
+````````````dart
 ....
   async login({ request, auth, response, session }) {
     const { username, password } = request.all();
@@ -126,7 +126,7 @@ Dalam pengujian ini saya akan melampirkan logic controller pada file [AuthContro
 ````````````
 Karena ini merupakan browser test maka akan dibutuhkan view untuk menampilkan simulasi halaman yang akan dieksekusi, pada hal ini saya akan melampirkan view pada file [login.edge](https://github.com/ambrizals/qa_adonis/blob/81cc37df51c321449b72976ae7c90db89c0a9145/resources/views/auth/login.edge) akan tetapi pada pengujian kesalahan masukkan kita hanya menguji dari sisi session sehingga anda dapat melewati bagian ini.
 
-````````````
+````````````typescript
 ...
   @if(flashMessage('notification'))
     <div class="notification is-info">
@@ -165,7 +165,7 @@ Karena ini merupakan browser test maka akan dibutuhkan view untuk menampilkan si
 ### Membuat Pengujian
 Untuk menjalankan pengujian otomatis dengan menggunakan simulasi browser, anda perlu membuat file pengujian untuk menjalankan perintah - perintah apa saja yang akan di uji pada pengujian otomatis. Untuk membuat pengujian anda dapat menggunakan adonis cli dengan perintah ````````adonis make:test namapengujian```````` dan pilih functional test untuk menguji fungsionalitas aplikasi menggunakan simulasi browser. Sebelum melanjutkan pastikan anda telah memasang vow browser provider untuk melakukannya, setelah sudah maka buka pengujian tersebut dan secara default isi dari file tersebut adalah seperti ini 
 
-````````````
+````````````javascript
 'use strict'
 
 const { test } = use('Test/Suite')('Login')
@@ -177,7 +177,7 @@ test('make sure 2 + 2 is 4', async ({ assert }) => {
 ````````````
 Karena pengujian dilakukan dengan melakukan simulasi browser maka akan dibutuhkan trait test/browser untuk melakukan pengujian, setelah trait ````test/browser```` telah dipanggil maka kita perlu memberikan parameter browser pada ````test()````
 
-````````````
+````````````javascript
 'use strict'
 
 const { test, trait } = use('Test/Suite')('Login')
@@ -197,7 +197,7 @@ Dalam pengujian simulasi browser kita perlu mendefinisikan pengujian dari tahap 
 
 Pada tahap tersebut maka kita perlu menggunakan parameter ````browser```` untuk mengakses url yang telah kita tentukan, lalu menjalankan method ````type()```` untuk mengisi form dan method ````assertStatus()```` untuk mengharapkan status code yang akan diterima setelah proses pengisan form selesai.
 
-````````````
+````````````dart
 ....
 test("Login form show error when username is not exists", async ({
   browser,
@@ -216,7 +216,7 @@ test("Login form show error when username is not exists", async ({
 
 Pada file pengujian tersebut anda dapat menjalankan pengujian dengan skenario yang berbeda - beda, sebagai contohnya saya ingin melakukan pengujian ketika login berhasil, login gagal karena username tidak ada dan login gagal karena password salah.
 
-````````````
+````````````dart
 "use strict";
 
 const { test, trait } = use("Test/Suite")("Login Form");

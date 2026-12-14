@@ -48,7 +48,7 @@ Setelah kalian menambahkan user credentials pada sistem operasi, kalian perlu me
 #### Konfigurasi Satu Direktori
 Konfigurasi ini digunakan untuk membuat seluruh user untuk mengelola pada satu direktori yang sama, secara umum VSFTPD dapat di konfigurasi untuk setiap user memiliki direktorinya masing - masing.
 
-```conf /etc/vsftpd.conf
+```ini [/etc/vsftpd.conf]
 listen=NO
 listen_ipv6=YES
 anonymous_enable=NO
@@ -79,7 +79,7 @@ pasv_max_port=50500
 #### Konfigurasi Multi Direktori
 Konfigurasi ini digunakan untuk melakukan set multi direktori berdasarkan user yang digunakan, sebelum konfigurasi di set pastikan direktori home dari masing - masing user telah dibuat.
 
-```conf /etc/vsftpd.conf
+```ini [/etc/vsftpd.conf]
 listen=NO
 listen_ipv6=YES
 anonymous_enable=NO
@@ -159,7 +159,7 @@ gcsfuse --implicit-dirs --key-file cred-gcsfuse.json -o rw,_netdev,allow_other,u
 ### Melakukan Mounting Pada Sistem Operasi
 Mounting cloud storage pada virtual machine menggunakan GCSFuse CLI terkadang akan otomatis terunmount ketika virtual machine di reboot, jika kalian ingin integrasi ini secara otomatis terjadi ketika sistem operasi di booting atau virtual machine telah menyala maka rekomendasi saya adalah menggunakan file `etc/fstab` untuk melakukan mounting.
 
-```/etc/fstab
+```ini [/etc/fstab]
 bucket-name /dest/dir gcsfuse rw,_netdev,allow_other,implicit-dirs,uid=1001,gid=1001,key_file=/home/user/cred.json
 ```
 Options yang tersedia ketika menggunakan opsi ini sama dengan penggunaan CLI.

@@ -16,7 +16,7 @@ Dari keempat poin pembaruan tersebut terdapat satu pembaruan yang cukup major di
 ## Sebelum Update
 Sebelum mode strict belum diupdate atau pada versi dibawah 18 atau react js versi 17, setiap komponen yang pada react js akan mengalami dua fase yaitu fase ketika layout telah di render dan fase ketika useEffect diterapkan.
 
-````````````js:hello.js
+````````````js [hello.js]
 import { useEffect } from "react";
 import "./styles.css";
 

@@ -49,7 +49,7 @@ Pada NuxtJS terdapat sebuah composable function bernama `useStorage` yang bisa k
 
 Baca Selengkapnya : [KV Storage Pada Nitro Server](https://nitro.unjs.io/guide/storage).
 
-```example.ts
+```ts [example.ts]
 // Initialize Storage Location
 const cacheStorage = useStorage('cache')
 
@@ -78,7 +78,7 @@ Setelah selesai mempersiapkan letak penyimpanannya maka kita perlu mempersiapkan
 
 Anggap saja kita akan menggunakan IP Address untuk melakukan validasi atas request yang masuk kedalam API, sehingga kita bisa membentuk data identity seperti berikut.
 
-```limiterIndice.d.ts
+```ts [limiterIndice.d.ts]
 interface LimiterIndice {
   ip: string
   key: string
@@ -93,7 +93,7 @@ Karena kita menggunakan IP sebagai identitas dan tidak ada jenis identitas yang 
 !!!
 
 Sehingga jika kita menggunakan type tersebut maka kita bisa melakukan validasi dengan cara berikut.
-```limiter.ts
+```ts [limiter.ts]
 async function validateLimiter() {
   if (indice === null) {
     // Create a new limit
@@ -123,7 +123,7 @@ Penjelasan dari code diatas adalah sebagai berikut :
 ### Membuat Server Composable Untuk Limiter
 Sekarang kita buatkan composable function di server untuk menerapkan rate limiter, untuk langkah awal kita perlu mengambil data identity yang kita gunakan. Karena kita menggunakan IP Address sebagai identity maka kita perlu mengambilnya pada Node Event.
 
-```limiter.ts
+```ts [limiter.ts]
 import type { H3Event, EventHandlerRequest } from 'h3'
 
 interface limiterIndex {
@@ -166,7 +166,7 @@ Setelah itu saya akan mempersiapkan beberapa method diantaranya :
 4. **Increase Limiter**: Untuk menambahkan jumlah `occurrences`
 5. **Decrease Limiter**: Untuk mengurangi jumlah `occurrences`
 
-```limiter.ts
+```ts [limiter.ts]
 import { add } from 'date-fns'
 import type { H3Event, EventHandlerRequest } from 'h3'
 import schedule from 'node-schedule'
@@ -294,7 +294,7 @@ export async function useLimitter(
 ### Menggunakan Limiter
 Untuk menggunakan composable limiter maka kita perlu untuk menetapkan API yang mana yang mau diterapkan limit, sebagai contoh saya ingin menerapkan rate limiter pada sebuah API yang bernama `contact-us` dimana `occurrences` akan ditambah ketika data yang di input oleh user berhasil ditambahkan ke dalam database.
 
-```contact-us.post.ts
+```ts [contact-us.post.ts]
 const { validateLimiter, increaseLimiter } = await useLimitter('contact-us', ctx.event, {
   expired_in: 60,
   limit: 5,

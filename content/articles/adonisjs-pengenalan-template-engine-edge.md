@@ -31,7 +31,7 @@ Meskipun *view* atau *template engine* bertugas sebagai penampil halaman agar pr
 ### Layouts
 Layout merupakan elemen yang biasa digunakan pada komponen - komponen yang bersifat global atau membuat halaman berdasarkan jenisnya, elemen ini dapat membantu kalian untuk mempercepat proses pengembangan tampilan web sebagai contoh :
 
-````````````
+````````````xml
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -140,7 +140,7 @@ Tanpa menggunakan layout kita harus membuat beberapa komponen seperti menu, foot
 
 Dengan menggunakan layout kita dapat mempercepat pengembangan aplikasi, kita hanya perlu memanggil komponen apa saja yang terdapat pada layout untuk dirender atau ditampilkan. Penggunaan layout jika membuat kode terlihat rapi, adapun hasilnya dapat anda lihat pada contoh berikut :
 
-````````````
+````````````xml
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -167,7 +167,7 @@ Setelah anda memahami konsep layout, penggunaan komponen juga penting pada pembu
 
 Pada contoh kali ini saya menamakan layout yang dibuat dengan ````default.edge````, saya mengansumsikan bahwa ini adalah layout bawaan dari web yang akan saya buat.
 
-````````````
+````````````xml
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -189,7 +189,7 @@ Pada contoh kali ini saya menamakan layout yang dibuat dengan ````default.edge``
 ````````````
 Saya memanggil sebuah komponen dengan tag ````@include```` untuk memanggil ````components.menu```` yang dapat diterjemahkan memanggil komponen pada alamat direktori ````resources/views/components/menu.edge````.
 
-````````````
+````````````xml
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="container">
     <div class="navbar-brand">
@@ -268,7 +268,7 @@ Untuk menggunakan sebuah layout anda hanya perlu menggunakan tag ````@layout````
 ### Penggunaan Section
 Karena anda menggunakan layout, anda dapat menggunakan tag ````section```` untuk menempatkan sebuah elemen halaman pada layout yang telah dibuat, section hanya membutuhkan satu parameter sebagai identifikasi dimana section ini akan diletakkan. Sebagai contoh saya akan menggunakan layout ````default.edge```` untuk meletakkan section hero dan content.
 
-````````````
+````````````typescript
 @section('hero')
 <section class="hero is-medium is-primary is-bold">
   <div class="hero-body">
