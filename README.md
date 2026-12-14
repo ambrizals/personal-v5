@@ -227,26 +227,29 @@ The image runs nginx serving the prerendered `.output/public` directory.
 - hard 404s → `/404.html`
 - immutable caching for hashed assets
 
-### GitLab Pages
+### GitHub Pages
 
-`.gitlab-ci.yml` builds and publishes the site:
+`.github/workflows/pages.yml` builds and publishes the site with GitHub Actions:
 
-- **Default branch:** the `pages` job runs `npm ci` + `npm run generate` and publishes the output.
-- **Merge requests:** the `build` job only checks that the site still generates.
+- **Push to `main`:** `npm ci` + `npm run generate`, then deploy to GitHub Pages.
+- **Pull requests:** build only, to check the site still generates (no deploy).
 
-Pages needs a top-level `public/` folder, which this repo already uses for source assets, so the job
-moves `.output/public` into place inside the CI workspace only (nothing in the repo changes).
-The legacy redirects work through `public/_redirects`, which GitLab Pages supports.
+One-time setup: **Settings > Pages > Build and deployment > Source = "GitHub Actions"**, then attach your
+custom domain in the same page.
 
-Set these in **Settings > CI/CD > Variables** (they override the defaults in the file):
+GitHub Pages ignores `public/_redirects`, so after the build `scripts/legacy-redirects.mjs` writes static
+redirect pages for `/blog/read/<slug>` → `/blog/<slug>` and `/sitemap` → `/sitemap.xml`
+(meta refresh + canonical link). Unknown URLs get the prerendered `404.html`.
+
+Optional repository variables (**Settings > Secrets and variables > Actions > Variables**):
 
 | Variable | Purpose |
 |----------|---------|
-| `NUXT_PUBLIC_APP_URL` | Public site URL, e.g. `https://ambrizal.net` for a custom domain. Defaults to the Pages URL. Baked into canonical URLs, hreflang and the sitemap. |
+| `NUXT_PUBLIC_APP_URL` | Public site URL, e.g. `https://ambrizal.net` for a custom domain. Defaults to `https://<owner>.github.io`. Baked into canonical URLs, hreflang and the sitemap. |
 | `NUXT_PUBLIC_ASSET_URL` | Asset base URL; defaults to `<NUXT_PUBLIC_APP_URL>/ias`. |
 
-The site uses root-absolute links, so serve it from the root of a domain (a custom domain or GitLab's
-unique domain), not from a sub-path like `https://user.gitlab.io/project/`.
+The site uses root-absolute links, so serve it from the root of a domain (a custom domain, or a repo named
+`<owner>.github.io`), not from `https://<owner>.github.io/<repo>/`.
 
 ### Any static host
 

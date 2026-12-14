@@ -1,0 +1,66 @@
+# Builds the static site (nuxt generate) and publishes it to GitHub Pages.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables), all optional:
+#   NUXT_PUBLIC_APP_URL    public site URL, e.g. https://ambrizal.net when a custom domain is attached.
+#                          Defaults to https://<owner>.github.io. Baked into canonical URLs, hreflang and the sitemap.
+#   NUXT_PUBLIC_ASSET_URL  base URL of the self-hosted assets (defaults to <APP_URL>/ias).
+#
+# The site uses root-absolute links, so it must be served from the root of a domain (a custom
+# domain, or a repository named <owner>.github.io), not from https://<owner>.github.io/<repo>/.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NUXT_PUBLIC_APP_URL: ${{ vars.NUXT_PUBLIC_APP_URL || format('https://{0}.github.io', github.repository_owner) }}
+  NUXT_PUBLIC_ASSET_URL: ${{ vars.NUXT_PUBLIC_ASSET_URL || format('{0}/ias', vars.NUXT_PUBLIC_APP_URL || format('https://{0}.github.io', github.repository_owner)) }}
+  NUXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run generate
+
+      # GitHub Pages ignores public/_redirects, so write static redirect pages for the legacy URLs.
+      - run: node scripts/legacy-redirects.mjs .output/public
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .output/public
+
+  deploy:
+    # Pull requests only verify that the site builds.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
